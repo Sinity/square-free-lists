@@ -1,10 +1,10 @@
 # Square-free words from adaptive lists
 
-[Read the paper](square-free-lists.pdf) · [LaTeX source](square-free-lists.tex) · [Lean theorems](lean/SquareFree.lean) · [Proof notes](proof.md) · [Ternary estimates](transfer/q.md)
+[Read the paper, version 2](paper/v2/square-free-lists-v2.pdf) · [LaTeX source](paper/v2/square-free-lists-v2.tex) · [Version 1](square-free-lists.pdf) · [Lean theorems](lean/SquareFree.lean) · [Proof notes](proof.md) · [Ternary estimates](transfer/q.md)
 
 A square is a nonempty block repeated immediately, as in the last four letters of `012020`. At each step you have a choice of three different letters. The list may depend on every letter chosen so far. How few square-free words of length *n* can such a rule leave?
 
-**Giving the same three letters every time attains the minimum, for every length.** In particular, even an adversary choosing the next list after observing your choices cannot leave fewer square-free words than the number on a fixed three-letter alphabet.
+**Giving the same three letters every time attains the minimum, for every length**, and for lists fixed in advance it is the only way to attain it. In particular, even an adversary choosing the next list after observing your choices cannot leave fewer square-free words than the number on a fixed three-letter alphabet.
 
 This is a computer-assisted proof of the counting comparison suggested in [Rosenfeld (2021), p. 10](https://arxiv.org/pdf/2104.09965v2#page=10) and [Rosenfeld (2026), §8](https://arxiv.org/pdf/2611.26768#page=13). Its fixed-list specialization is the [Left to Solve problem](https://lefttosolve.com/p/square-free-words-from-three-letter-lists).
 
@@ -48,15 +48,36 @@ The Lean proof and the computational proof below use different finite representa
 
 The file proves both comparisons and combines them. It uses the verified tables directly and does not import the main theorem. The second comparison is a stronger statement about individual prefixes. The fresh-letter criterion and matching argument were proposed by @BeiningWu on the [Left to Solve problem desk](https://lefttosolve.com/p/square-free-words-from-three-letter-lists) on 19 December 2026.
 
-After the build above, run `lake env lean CheckChain.lean` in the `lean` directory. The file reports the axioms for `SquareFreeLists.Rooted.h1`, `.h2`, `.by_reduction` and `SquareFreeRigidity.unconditional`.
+After the build above, check it with
+
+```sh
+cd lean
+lake env lean CheckChain.lean
+```
+
+The file reports the axioms for `SquareFreeLists.Rooted.h1`, `.h2`, `.by_reduction` and `SquareFreeRigidity.unconditional`.
 
 ## Only constant lists attain the minimum
+
+For example, with three positions the lists `{0,1,2}, {0,1,2}, {0,1,3}` leave 14 square-free words, two more than the 12 words over `{0,1,2}`: after a word ending in `2`, offering `2` again costs nothing, while `3` opens a new branch.
 
 The same file proves a converse for lists that do not depend on earlier choices. If such lists leave exactly as many square-free words of length *n* as one ternary alphabet does, then every list is the same set of three letters.
 
 At a word that can still be completed, a list attaining the minimum has to offer the letter just written, because that choice costs nothing. Words of every length end in each of the three letters, so each list contains all three letters of the first one. The formal argument follows a ternary square-free word through the tree and uses the two comparisons above at every step.
 
 The theorem is `SquareFreeRigidity.unconditional`. It assumes that a ternary square-free word of length *n* exists. That is Thue's theorem, which this development does not formalize. `SquareFreeRigidity.rigidity` states the same result with the two comparisons as hypotheses. Lists that may depend on earlier choices can tie with the fixed alphabet in other ways, for example below a word that has no completion.
+
+The `CheckChain.lean` check of `SquareFreeRigidity.unconditional` has so far run with `lake env lean` inside an existing local build whose sources are byte-identical to commit `0aeef94`, with the same manifest and toolchain, not after a clean rebuild. The standalone [rigidity/Rigidity.lean](rigidity/Rigidity.lean), which imports only Mathlib and states the theorem with `H1` and `H2` as hypotheses, was also checked against Left to Solve's pinned Lean and Mathlib.
+
+## Lists of four to six letters (computed, not proved)
+
+[experiments/qgame.cpp](experiments/qgame.cpp) solves the adaptive game exactly on every square-free word up to renaming, for list sizes 3 to 6 and length up to 13. In that range a fixed alphabet of *q* letters is always optimal, and a letter never used before never leaves fewer words than an old one. Section 13 of the paper describes the ties. [experiments/tree-obstruction.py](experiments/tree-obstruction.py) shows a fixed list sequence of length 18 for which the ternary word tree does not embed in the tree of compatible words. [experiments/unique.py](experiments/unique.py) is a brute-force check of the rigidity theorem for short words. None of this is in Lean.
+
+```sh
+python3 experiments/runq.py 8 11 13    # compiles qgame.cpp; seconds
+python3 experiments/unique.py          # under a minute
+python3 experiments/tree-obstruction.py
+```
 
 ## Reproduce the computations
 
