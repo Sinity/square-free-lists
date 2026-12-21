@@ -48,7 +48,15 @@ The Lean proof and the computational proof below use different finite representa
 
 The file proves both comparisons and combines them. It uses the verified tables directly and does not import the main theorem. The second comparison is a stronger statement about individual prefixes. The fresh-letter criterion and matching argument were proposed by @BeiningWu on the [Left to Solve problem desk](https://lefttosolve.com/p/square-free-words-from-three-letter-lists) on 19 December 2026.
 
-After the build above, run `lake env lean CheckChain.lean` in the `lean` directory. The file reports the axioms for `SquareFreeLists.Rooted.h1`, `.h2` and `.by_reduction`.
+After the build above, run `lake env lean CheckChain.lean` in the `lean` directory. The file reports the axioms for `SquareFreeLists.Rooted.h1`, `.h2`, `.by_reduction` and `SquareFreeRigidity.unconditional`.
+
+## Only constant lists attain the minimum
+
+The same file proves a converse for lists that do not depend on earlier choices. If such lists leave exactly as many square-free words of length *n* as one ternary alphabet does, then every list is the same set of three letters.
+
+At a word that can still be completed, a list attaining the minimum has to offer the letter just written, because that choice costs nothing. Words of every length end in each of the three letters, so each list contains all three letters of the first one. The formal argument follows a ternary square-free word through the tree and uses the two comparisons above at every step.
+
+The theorem is `SquareFreeRigidity.unconditional`. It assumes that a ternary square-free word of length *n* exists. That is Thue's theorem, which this development does not formalize. `SquareFreeRigidity.rigidity` states the same result with the two comparisons as hypotheses. Lists that may depend on earlier choices can tie with the fixed alphabet in other ways, for example below a word that has no completion.
 
 ## Reproduce the computations
 
