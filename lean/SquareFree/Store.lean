@@ -1,8 +1,12 @@
-import SquareFree.Echo
-import SquareFree.AlphaSetup
-import SquareFree.RowCost
-import SquareFree.RowCostData
-import SquareFree.Values
+module
+
+public import SquareFree.Echo
+public import SquareFree.AlphaSetup
+public import SquareFree.RowCost
+public import SquareFree.RowCostData
+public import SquareFree.Values
+
+@[expose] public section
 
 namespace SquareFreeLists.Bank
 noncomputable section

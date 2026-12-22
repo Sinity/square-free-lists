@@ -1,19 +1,24 @@
-import SquareFree.AlphaCheck0
-import SquareFree.AlphaCheck1
-import SquareFree.AlphaCheck2
-import SquareFree.AlphaCheck3
-import SquareFree.AlphaCheck4
-import SquareFree.AlphaCheck5
-import SquareFree.AlphaCheck6
-import SquareFree.AlphaCheck7
-import SquareFree.AlphaCheck8
-import SquareFree.AlphaCheck9
-import SquareFree.AlphaCheck10
-import SquareFree.AlphaCheck11
-import SquareFree.AlphaCheck12
-import SquareFree.AlphaCheck13
-import SquareFree.AlphaCheck14
-import SquareFree.AlphaCheck15
+module
+
+public import SquareFree.AlphaCheck0
+public import SquareFree.AlphaCheck1
+public import SquareFree.AlphaCheck2
+public import SquareFree.AlphaCheck3
+public import SquareFree.AlphaCheck4
+public import SquareFree.AlphaCheck5
+public import SquareFree.AlphaCheck6
+public import SquareFree.AlphaCheck7
+public import SquareFree.AlphaCheck8
+public import SquareFree.AlphaCheck9
+public import SquareFree.AlphaCheck10
+public import SquareFree.AlphaCheck11
+public import SquareFree.AlphaCheck12
+public import SquareFree.AlphaCheck13
+public import SquareFree.AlphaCheck14
+public import SquareFree.AlphaCheck15
+
+@[expose] public section
+
 namespace SquareFreeLists.Bank
 theorem allAlpha : Pages alphaTest 0 16221 := (pages_join (pages_join (pages_join (pages_join alphaGroup0
   alphaGroup1)

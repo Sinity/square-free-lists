@@ -1,5 +1,9 @@
-import SquareFree.Core
-import SquareFree.PureHints
+module
+
+public import SquareFree.Core
+public import SquareFree.PureHints
+
+@[expose] public section
 
 namespace SquareFreeLists.Q18
 open CircularEnum CircularSingle

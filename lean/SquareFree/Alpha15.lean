@@ -1,4 +1,8 @@
-import SquareFree.AlphaLiteral
+module
+
+public import SquareFree.AlphaLiteral
+
+@[expose] public section
 
 namespace SquareFreeLists.Bank
 open GraphDag

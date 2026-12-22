@@ -1,6 +1,10 @@
-import SquareFree.AlphaTools
-import SquareFree.AlphaData
-import SquareFree.OrientationDefs
+module
+
+public import SquareFree.AlphaTools
+public import SquareFree.AlphaData
+public import SquareFree.OrientationDefs
+
+@[expose] public section
 
 namespace SquareFreeLists.Bank
 open Packed

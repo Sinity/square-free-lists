@@ -1,69 +1,74 @@
-import SquareFree.QueryBatchP0
-import SquareFree.QueryBatchP1
-import SquareFree.QueryBatchP2
-import SquareFree.QueryBatchP3
-import SquareFree.QueryBatchP4
-import SquareFree.QueryBatchP5
-import SquareFree.QueryBatchP6
-import SquareFree.QueryBatchP7
-import SquareFree.QueryBatchP8
-import SquareFree.QueryBatchP9
-import SquareFree.QueryBatchP10
-import SquareFree.QueryBatchP11
-import SquareFree.QueryBatchP12
-import SquareFree.QueryBatchP13
-import SquareFree.QueryBatchP14
-import SquareFree.QueryBatchP15
-import SquareFree.QueryBatchP16
-import SquareFree.QueryBatchP17
-import SquareFree.QueryBatchP18
-import SquareFree.QueryBatchP19
-import SquareFree.QueryBatchP20
-import SquareFree.QueryBatchP21
-import SquareFree.QueryBatchP22
-import SquareFree.QueryBatchP23
-import SquareFree.QueryBatchP24
-import SquareFree.QueryBatchP25
-import SquareFree.QueryBatchP26
-import SquareFree.QueryBatchP27
-import SquareFree.QueryBatchP28
-import SquareFree.QueryBatchP29
-import SquareFree.QueryBatchP30
-import SquareFree.QueryBatchP31
-import SquareFree.QueryBatchP32
-import SquareFree.QueryBatchP33
-import SquareFree.QueryBatchP34
-import SquareFree.QueryBatchP35
-import SquareFree.QueryBatchP36
-import SquareFree.QueryBatchP37
-import SquareFree.QueryBatchP38
-import SquareFree.QueryBatchP39
-import SquareFree.QueryBatchP40
-import SquareFree.QueryBatchP41
-import SquareFree.QueryBatchP42
-import SquareFree.QueryBatchP43
-import SquareFree.QueryBatchP44
-import SquareFree.QueryBatchP45
-import SquareFree.QueryBatchP46
-import SquareFree.QueryBatchP47
-import SquareFree.QueryBatchP48
-import SquareFree.QueryBatchP49
-import SquareFree.QueryBatchP50
-import SquareFree.QueryBatchP51
-import SquareFree.QueryBatchP52
-import SquareFree.QueryBatchP53
-import SquareFree.QueryBatchP54
-import SquareFree.QueryBatchP55
-import SquareFree.QueryBatchP56
-import SquareFree.QueryBatchP57
-import SquareFree.QueryBatchP58
-import SquareFree.QueryBatchP59
-import SquareFree.QueryBatchP60
-import SquareFree.QueryBatchP61
-import SquareFree.QueryBatchP62
-import SquareFree.QueryBatchP63
-import SquareFree.QueryBatchP64
-import SquareFree.QueryBatchP65
+module
+
+public import SquareFree.QueryBatchP0
+public import SquareFree.QueryBatchP1
+public import SquareFree.QueryBatchP2
+public import SquareFree.QueryBatchP3
+public import SquareFree.QueryBatchP4
+public import SquareFree.QueryBatchP5
+public import SquareFree.QueryBatchP6
+public import SquareFree.QueryBatchP7
+public import SquareFree.QueryBatchP8
+public import SquareFree.QueryBatchP9
+public import SquareFree.QueryBatchP10
+public import SquareFree.QueryBatchP11
+public import SquareFree.QueryBatchP12
+public import SquareFree.QueryBatchP13
+public import SquareFree.QueryBatchP14
+public import SquareFree.QueryBatchP15
+public import SquareFree.QueryBatchP16
+public import SquareFree.QueryBatchP17
+public import SquareFree.QueryBatchP18
+public import SquareFree.QueryBatchP19
+public import SquareFree.QueryBatchP20
+public import SquareFree.QueryBatchP21
+public import SquareFree.QueryBatchP22
+public import SquareFree.QueryBatchP23
+public import SquareFree.QueryBatchP24
+public import SquareFree.QueryBatchP25
+public import SquareFree.QueryBatchP26
+public import SquareFree.QueryBatchP27
+public import SquareFree.QueryBatchP28
+public import SquareFree.QueryBatchP29
+public import SquareFree.QueryBatchP30
+public import SquareFree.QueryBatchP31
+public import SquareFree.QueryBatchP32
+public import SquareFree.QueryBatchP33
+public import SquareFree.QueryBatchP34
+public import SquareFree.QueryBatchP35
+public import SquareFree.QueryBatchP36
+public import SquareFree.QueryBatchP37
+public import SquareFree.QueryBatchP38
+public import SquareFree.QueryBatchP39
+public import SquareFree.QueryBatchP40
+public import SquareFree.QueryBatchP41
+public import SquareFree.QueryBatchP42
+public import SquareFree.QueryBatchP43
+public import SquareFree.QueryBatchP44
+public import SquareFree.QueryBatchP45
+public import SquareFree.QueryBatchP46
+public import SquareFree.QueryBatchP47
+public import SquareFree.QueryBatchP48
+public import SquareFree.QueryBatchP49
+public import SquareFree.QueryBatchP50
+public import SquareFree.QueryBatchP51
+public import SquareFree.QueryBatchP52
+public import SquareFree.QueryBatchP53
+public import SquareFree.QueryBatchP54
+public import SquareFree.QueryBatchP55
+public import SquareFree.QueryBatchP56
+public import SquareFree.QueryBatchP57
+public import SquareFree.QueryBatchP58
+public import SquareFree.QueryBatchP59
+public import SquareFree.QueryBatchP60
+public import SquareFree.QueryBatchP61
+public import SquareFree.QueryBatchP62
+public import SquareFree.QueryBatchP63
+public import SquareFree.QueryBatchP64
+public import SquareFree.QueryBatchP65
+
+@[expose] public section
+
 namespace SquareFreeLists.QueryBatch
 open Bank
 set_option maxRecDepth 32768

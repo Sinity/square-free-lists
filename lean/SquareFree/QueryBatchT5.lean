@@ -1,5 +1,10 @@
-import SquareFree.QueryBatchL5
-import SquareFree.QueryBatchL6
+module
+
+public import SquareFree.QueryBatchL5
+public import SquareFree.QueryBatchL6
+
+@[expose] public section
+
 namespace SquareFreeLists.QueryBatch
 set_option maxRecDepth 16384
 set_option maxHeartbeats 8000000

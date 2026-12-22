@@ -1,7 +1,11 @@
-import SquareFree.ActualTables
-import SquareFree.Alpha
-import SquareFree.ActualArithmetic
-import SquareFree.ActualSweep
+module
+
+public import SquareFree.ActualTables
+public import SquareFree.Alpha
+public import SquareFree.ActualArithmetic
+public import SquareFree.ActualSweep
+
+@[expose] public section
 
 namespace SquareFreeLists.Actual
 open Graph Scaling Bank

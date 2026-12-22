@@ -1,6 +1,10 @@
-import SquareFree.AlphaTools
-import SquareFree.Values
-import SquareFree.RowCap
+module
+
+public import SquareFree.AlphaTools
+public import SquareFree.Values
+public import SquareFree.RowCap
+
+@[expose] public section
 
 namespace SquareFreeLists.Bank
 

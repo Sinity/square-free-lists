@@ -1,4 +1,8 @@
-import SquareFree.Core
+module
+
+public import SquareFree.Core
+
+@[expose] public section
 
 namespace SquareFreeLists.PriceSum
 open PriceSupport PriceSupport.Q22 PriceCode Packed
@@ -266,8 +270,8 @@ end SquareFreeLists.PriceRows
 namespace SquareFreeLists.PriceRows
 open Packed
 
-private abbrev B := 2^64
-private abbrev half := 2^63
+abbrev B := 2^64
+abbrev half := 2^63
 
 private theorem unpack {x n : ℕ} (hx : x < B^n) :
     Packed.pack B n (fun i => digit B i x) = x := by

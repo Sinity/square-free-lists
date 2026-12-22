@@ -1,11 +1,16 @@
-import SquareFree.QueryBatchT2
-import SquareFree.QueryBatchT3
-import SquareFree.QueryBatchT4
-import SquareFree.QueryBatchT5
-import SquareFree.QueryBatchT6
-import SquareFree.QueryBatchT7
-import SquareFree.QueryBatchT8
-import SquareFree.QueryBatchT9
+module
+
+public import SquareFree.QueryBatchT2
+public import SquareFree.QueryBatchT3
+public import SquareFree.QueryBatchT4
+public import SquareFree.QueryBatchT5
+public import SquareFree.QueryBatchT6
+public import SquareFree.QueryBatchT7
+public import SquareFree.QueryBatchT8
+public import SquareFree.QueryBatchT9
+
+@[expose] public section
+
 namespace SquareFreeLists.QueryBatch
 theorem covered10 : Covers level10 8 := by
   have base3 : Covers level3 1 := promote base2 tests2

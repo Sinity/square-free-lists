@@ -1,4 +1,9 @@
-import SquareFree.RowCostPart6
+module
+
+public import SquareFree.RowCostPart6
+
+@[expose] public section
+
 namespace SquareFreeLists.RowCost
 open Graph GraphDag Bank
 theorem catalog_valid : Valid (filtered PriceRows.tariff) catalog := by

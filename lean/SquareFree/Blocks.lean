@@ -1,4 +1,8 @@
-import SquareFree.Core
+module
+
+public import SquareFree.Core
+
+@[expose] public section
 
 namespace SquareFreeLists.Bank
 open Packed

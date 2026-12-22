@@ -1,7 +1,11 @@
-import SquareFree.Core
-import SquareFree.PureBounds
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import SquareFree.Core
+public import SquareFree.PureBounds
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 namespace SquareFreeLists.Q18
 open Reversal LongError Finset Canonical Canonical.Q18
@@ -83,7 +87,7 @@ theorem split_extension (s : List Letter) (r j : ℕ) :
   simp only [F,h,card_sigma,Nat.cast_sum]
 
 /-- Normalized weight through time k. -/
-private noncomputable def factor (k n : ℕ) : ℝ :=
+noncomputable def factor (k n : ℕ) : ℝ :=
   (ratio^n / ratio^k) * (U k f / (10^16 * 754942328676942))
 
 private theorem weight_le (hg : ∀ i < k, ratio * U i f ≤ U (i+1) f)
@@ -2296,7 +2300,7 @@ end SquareFreeLists.Q18
 namespace SquareFreeLists.Q18
 open Packed
 
-private def maskB : ℕ := ((1 <<< 55) - 1) * (((1 <<< (80 * 88)) - 1) / ((1 <<< 80) - 1) - 1)
+def maskB : ℕ := ((1 <<< 55) - 1) * (((1 <<< (80 * 88)) - 1) / ((1 <<< 80) - 1) - 1)
 
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 8000000 in
@@ -2658,13 +2662,13 @@ end SquareFreeLists.Conv
 namespace SquareFreeLists.Q18
 open Finset Packed Signed Conv
 
-private def growthTotal : ℕ :=
+def growthTotal : ℕ :=
   total fun j => if columnB j = 0 then 0 else
     fValue j * pack (2^160) 88 (fun t => B t j)
 
-private def growthLimit : ℕ := 9628036857989039731160186720
+def growthLimit : ℕ := 9628036857989039731160186720
 
-private def growthTest (z : ℕ) : Bool :=
+def growthTest (z : ℕ) : Bool :=
   (List.range 88).all fun n => readSlot 160 n z ≤ growthLimit
 
 set_option maxRecDepth 32768 in

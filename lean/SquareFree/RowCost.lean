@@ -1,5 +1,10 @@
-import SquareFree.Reader
-import SquareFree.DAG
+module
+
+public import SquareFree.Reader
+public import SquareFree.DAG
+
+@[expose] public section
+
 namespace SquareFreeLists.RowCost
 open Graph GraphDag PriceCode Bank Packed
 

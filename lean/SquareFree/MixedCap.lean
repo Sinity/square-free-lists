@@ -1,21 +1,25 @@
-import SquareFree.Orientation
-import SquareFree.Pure
-import SquareFree.MixedCap0
-import SquareFree.MixedCap1
-import SquareFree.MixedCap2
-import SquareFree.MixedCap3
-import SquareFree.MixedCap4
-import SquareFree.MixedCap5
-import SquareFree.MixedCap6
-import SquareFree.MixedCap7
-import SquareFree.MixedCap8
-import SquareFree.MixedCap9
-import SquareFree.MixedCap10
-import SquareFree.MixedCap11
-import SquareFree.MixedCap12
-import SquareFree.MixedCap13
-import SquareFree.MixedCap14
-import SquareFree.MixedCap15
+module
+
+public import SquareFree.Orientation
+public import SquareFree.Pure
+public import SquareFree.MixedCap0
+public import SquareFree.MixedCap1
+public import SquareFree.MixedCap2
+public import SquareFree.MixedCap3
+public import SquareFree.MixedCap4
+public import SquareFree.MixedCap5
+public import SquareFree.MixedCap6
+public import SquareFree.MixedCap7
+public import SquareFree.MixedCap8
+public import SquareFree.MixedCap9
+public import SquareFree.MixedCap10
+public import SquareFree.MixedCap11
+public import SquareFree.MixedCap12
+public import SquareFree.MixedCap13
+public import SquareFree.MixedCap14
+public import SquareFree.MixedCap15
+
+@[expose] public section
 
 namespace SquareFreeLists.Bank
 open Packed Graph GraphDag Scaling

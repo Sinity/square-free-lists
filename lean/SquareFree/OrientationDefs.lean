@@ -1,4 +1,8 @@
-import SquareFree.Blocks
+module
+
+public import SquareFree.Blocks
+
+@[expose] public section
 
 namespace SquareFreeLists.Orientation
 open Packed Pivot

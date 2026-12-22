@@ -1,5 +1,9 @@
-import SquareFree.Core
-import SquareFree.PureGraph
+module
+
+public import SquareFree.Core
+public import SquareFree.PureGraph
+
+@[expose] public section
 
 namespace SquareFreeLists.Canonical.Q18
 open Reversal

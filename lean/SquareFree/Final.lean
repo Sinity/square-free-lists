@@ -1,13 +1,17 @@
-import SquareFree.ActualNumeric
-import SquareFree.ActualPairs
-import SquareFree.RowCostChecks
+module
+
+public import SquareFree.ActualNumeric
+public import SquareFree.ActualPairs
+public import SquareFree.RowCostChecks
+
+@[expose] public section
 
 namespace SquareFreeLists.Actual
 open Graph GraphDag Bank PriceSupport
 open scoped Classical
 noncomputable section
 
-private theorem increasing : Monotone Q18.reference.W := by
+theorem increasing : Monotone Q18.reference.W := by
   apply monotone_nat_of_le_succ
   intro j
   exact (le_mul_of_one_le_left (Q18.reference.hW j).le Q18.reference_beta.le).trans

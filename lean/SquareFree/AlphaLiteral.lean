@@ -1,4 +1,8 @@
-import SquareFree.DAG
+module
+
+public import SquareFree.DAG
+
+@[expose] public section
 
 namespace SquareFreeLists
 open Lean Elab Term

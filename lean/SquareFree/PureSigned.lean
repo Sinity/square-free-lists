@@ -1,5 +1,9 @@
-import SquareFree.Core
-import SquareFree.PureWeight
+module
+
+public import SquareFree.Core
+public import SquareFree.PureWeight
+
+@[expose] public section
 
 namespace SquareFreeLists.Q18
 open SquareFreeLists.Packed SquareFreeLists.Signed

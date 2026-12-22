@@ -1,21 +1,25 @@
-import SquareFree.RowCostFees0
-import SquareFree.RowCostFees1
-import SquareFree.RowCostFees2
-import SquareFree.RowCostFees3
-import SquareFree.RowCostFees4
-import SquareFree.RowCostFees6
-import SquareFree.RowCostFees7
-import SquareFree.RowCostFees8
-import SquareFree.RowCostFees9
-import SquareFree.RowCostFees10
-import SquareFree.RowCostFees11
-import SquareFree.RowCostFees12
-import SquareFree.RowCostFees13
-import SquareFree.RowCostFees14
-import SquareFree.RowCostFees15
-import SquareFree.RowCostFees16
-import SquareFree.RowCostFees17
-import SquareFree.RowCostFees18
+module
+
+public import SquareFree.RowCostFees0
+public import SquareFree.RowCostFees1
+public import SquareFree.RowCostFees2
+public import SquareFree.RowCostFees3
+public import SquareFree.RowCostFees4
+public import SquareFree.RowCostFees6
+public import SquareFree.RowCostFees7
+public import SquareFree.RowCostFees8
+public import SquareFree.RowCostFees9
+public import SquareFree.RowCostFees10
+public import SquareFree.RowCostFees11
+public import SquareFree.RowCostFees12
+public import SquareFree.RowCostFees13
+public import SquareFree.RowCostFees14
+public import SquareFree.RowCostFees15
+public import SquareFree.RowCostFees16
+public import SquareFree.RowCostFees17
+public import SquareFree.RowCostFees18
+
+@[expose] public section
 
 namespace SquareFreeLists.RowCost
 open GraphDag

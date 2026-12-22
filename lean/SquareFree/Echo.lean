@@ -1,4 +1,8 @@
-import SquareFree.RowCap
+module
+
+public import SquareFree.RowCap
+
+@[expose] public section
 
 namespace SquareFreeLists.Echo
 open Bank

@@ -1,6 +1,10 @@
-import SquareFree.Adaptive
-import SquareFree.Final
-import SquareFree.QueryBatchAll
+module
+
+public import SquareFree.Adaptive
+public import SquareFree.Final
+public import SquareFree.QueryBatchAll
+
+@[expose] public section
 
 /-!
 # Square-free words from three-letter lists

@@ -1,4 +1,8 @@
-import SquareFree.RowCostActual
+module
+
+public import SquareFree.RowCostActual
+
+@[expose] public section
 
 namespace SquareFreeLists.RowCost
 open Graph GraphDag Bank

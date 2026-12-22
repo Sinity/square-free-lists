@@ -1,4 +1,9 @@
-import SquareFree.Reader
+module
+
+import all Init.Data.Nat.Power2.Basic
+public import SquareFree.Reader
+
+@[expose] public section
 
 namespace SquareFreeLists.Bank
 open Packed

@@ -1,4 +1,9 @@
-import SquareFree.AlphaSetup
+module
+
+public import SquareFree.AlphaSetup
+
+@[expose] public section
+
 namespace SquareFreeLists.Bank
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

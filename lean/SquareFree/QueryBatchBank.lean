@@ -1,4 +1,9 @@
-import SquareFree.QueryBatch
+module
+
+public import SquareFree.QueryBatch
+
+@[expose] public section
+
 namespace SquareFreeLists.QueryBatch
 open GraphDag GraphDag.Cut Packed
 

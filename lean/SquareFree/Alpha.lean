@@ -1,6 +1,10 @@
-import SquareFree.AlphaRows
-import SquareFree.AlphaChecked
-import SquareFree.Orientation
+module
+
+public import SquareFree.AlphaRows
+public import SquareFree.AlphaChecked
+public import SquareFree.Orientation
+
+@[expose] public section
 
 namespace SquareFreeLists.Bank
 open Packed

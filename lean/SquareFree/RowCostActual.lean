@@ -1,6 +1,11 @@
-import SquareFree.RowCost
-import SquareFree.RowCostData
-import SquareFree.Prices
+module
+
+public import SquareFree.RowCost
+public import SquareFree.RowCostData
+public import SquareFree.Prices
+
+@[expose] public section
+
 namespace SquareFreeLists.RowCost
 open Graph GraphDag Bank Packed
 

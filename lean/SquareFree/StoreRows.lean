@@ -1,6 +1,10 @@
-import SquareFree.Store
-import SquareFree.EchoProof
-import SquareFree.Alpha
+module
+
+public import SquareFree.Store
+public import SquareFree.EchoProof
+public import SquareFree.Alpha
+
+@[expose] public section
 
 namespace SquareFreeLists.Bank
 open Packed

@@ -1,7 +1,11 @@
-import SquareFree.Core
-import SquareFree.PureIndex
-import SquareFree.PureColumns
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import SquareFree.Core
+public import SquareFree.PureIndex
+public import SquareFree.PureColumns
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 namespace SquareFreeLists.CircularSingle
 open Reversal Finset Q18 Canonical Canonical.Q18
@@ -21,7 +25,7 @@ theorem fast_cost_spec (b : ℕ) : ∃ v : ℕ, v ≤ 2^32 ∧ fast_cost b = 2^4
   rw [Packed.readSlot_eq,Packed.digit]
   exact le_trans (Nat.mod_lt _ (by decide)).le (by decide)
 
-private def color (i j k z : Letter) := if z = 0 then i else if z = 1 then j else k
+def color (i j k z : Letter) := if z = 0 then i else if z = 1 then j else k
 
 set_option maxHeartbeats 4000000 in
 private theorem cost_table : ∀ a : Fin 57, ∀ i j k : Letter, i ≠ j → i ≠ k → j ≠ k →
@@ -257,7 +261,7 @@ private theorem reject_bad {s : List Letter} {h : ℕ}
   intro hg
   exact hg t u [] (by intro e; simp [e] at hv; omega) (by simpa using hu)
 
-private def estimate (b n h : ℕ) : ℕ → ℕ
+def estimate (b n h : ℕ) : ℕ → ℕ
   | 0 => if fails b n h then 0 else fast_cost b
   | k+1 => if fails b n h then 0 else
       estimate (4*b+1) (n+1) (h >>> 38) k +
@@ -314,9 +318,9 @@ private theorem excess (s : List Letter) (hn : 13 ≤ s.length) (h k : ℕ) :
         h1,h2,h3]
       ring
 
-private noncomputable def data (x : List Letter) : ℕ :=
+noncomputable def data (x : List Letter) : ℕ :=
   Packed.pack (2^64) 9 (total (forcedSeed x))
-private noncomputable def price (x : List Letter) (n : ℕ) := min (2^60-1) (raw x.length (data x) n)
+noncomputable def price (x : List Letter) (n : ℕ) := min (2^60-1) (raw x.length (data x) n)
 
 private theorem cap_le (s : List Letter) : C s ≤ 2^32 := by
   unfold C capData
@@ -633,7 +637,7 @@ end SquareFreeLists.Q18
 namespace SquareFreeLists.Q18
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 4000000 in
-private def hintPacket (i : ℕ) : ℕ :=
+def hintPacket (i : ℕ) : ℕ :=
   (if i < 1141 then (if i < 570 then 0
 else (if i < 855 then (if i < 712 then (if i < 641 then 0
 else (if i < 676 then 0

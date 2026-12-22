@@ -1,5 +1,9 @@
-import SquareFree.ActualAssembly
-import SquareFree.MixedCap
+module
+
+public import SquareFree.ActualAssembly
+public import SquareFree.MixedCap
+
+@[expose] public section
 
 namespace SquareFreeLists.Actual
 

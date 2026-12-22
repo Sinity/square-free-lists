@@ -1,4 +1,8 @@
-import SquareFree.Core
+module
+
+public import SquareFree.Core
+
+@[expose] public section
 
 /-!
 # Choices that depend on the entire prefix
@@ -43,7 +47,7 @@ private theorem count_step (choices : List α → Finset α) (u : List α) (n : 
     obtain ⟨t, _, ht⟩ := mem_image.mp (mem_filter.mp hb).1
     exact hne (List.cons.inj ht).1.symm
 
-private def levels (choices : List α → Finset α) (P : List (Finset α)) :
+def levels (choices : List α → Finset α) (P : List (Finset α)) :
     ℕ → List (Finset α)
   | 0 => []
   | n+1 =>
@@ -77,7 +81,7 @@ private theorem at_level (choices : List α → Finset α) (P : List (Finset α)
       rw [h.1,List.append_assoc,List.singleton_append] at h'
       exact h'
 
-private def Covers (choices : List α → Finset α) (L : List (Finset α)) : Prop :=
+def Covers (choices : List α → Finset α) (L : List (Finset α)) : Prop :=
   ∀ P A R, L = P ++ A :: R → ∀ u ∈ words P, choices u ⊆ A
 
 variable (choices : List α → Finset α)
@@ -109,7 +113,7 @@ private lemma treeSnoc {P : List (Finset α)} {A : Finset α} {u : List α} {a :
     exact mem_biUnion.mpr ⟨c, hc, mem_image.mpr ⟨v ++ [a], ih hv, rfl⟩⟩
 
 /-- Credit earmarked for descendants of v by the edges through u. -/
-private noncomputable def treeCredit (B : Finset (List α)) (charge : List α → List α → ℝ)
+noncomputable def treeCredit (B : Finset (List α)) (charge : List α → List α → ℝ)
     (u v : List α) : ℝ :=
   ∑ b ∈ B with v <+: b, ∑ t ∈ nonemptyPrefixes u, charge b t
 

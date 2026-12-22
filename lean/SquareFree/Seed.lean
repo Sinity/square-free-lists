@@ -1,4 +1,8 @@
-import SquareFree.DAG
+module
+
+public import SquareFree.DAG
+
+@[expose] public section
 
 namespace SquareFreeLists.GraphDag
 open Graph Ranks SquareFreeLists.Pure
@@ -39,13 +43,13 @@ private theorem seed_read_eq {a : α} (hg : Good z) (ha : a ∉ z) (hl : z.lengt
   funext i
   by_cases hi : i.val = 0
   · simp [advance,hi]
-  have hx : code z (i.val-1) ≤ 3 := by
-    unfold code
+  have hx : Ranks.code z (i.val-1) ≤ 3 := by
+    unfold Ranks.code
     split
     · exact le_rfl
     · exact rank_le _ _
-  have he : ((z.reverse.map (rank z))[i.val-1]?).getD 3 = code z (i.val-1) := by
-    rw [List.getElem?_map,code]
+  have he : ((z.reverse.map (rank z))[i.val-1]?).getD 3 = Ranks.code z (i.val-1) := by
+    rw [List.getElem?_map,Ranks.code]
     cases z.reverse[i.val-1]? <;> rfl
   rw [he]
   simp [advance,hi,move,window]

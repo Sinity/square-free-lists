@@ -1,4 +1,8 @@
-import SquareFree.Blocks
+module
+
+public import SquareFree.Blocks
+
+@[expose] public section
 
 namespace SquareFreeLists.Bank
 open Packed
@@ -55,7 +59,7 @@ theorem blocks_coherent (table : ℕ → ℕ) : Coherent (blocks table) := by
   · rw [decide_eq_false hj,Bool.and_false,blocks,low_bit,
       decide_eq_false (show ¬ j < 368*1 by omega),Bool.and_false]
 
-private def demandMask : ℕ :=
+def demandMask : ℕ :=
   ((1 <<< 367)-1) * (((1 <<< 47104)-1) / ((1 <<< 368)-1))
 
 def demands (table : ℕ → ℕ) : Reader :=

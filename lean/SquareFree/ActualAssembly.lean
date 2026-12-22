@@ -1,6 +1,10 @@
-import SquareFree.ActualVerified
-import SquareFree.SeedChecks
-import SquareFree.DAGProof
+module
+
+public import SquareFree.ActualVerified
+public import SquareFree.SeedChecks
+public import SquareFree.DAGProof
+
+@[expose] public section
 
 namespace SquareFreeLists.Actual
 open Graph GraphDag Scaling Bank

@@ -1,7 +1,12 @@
-import SquareFree.QueryBatchBank
+module
+
+public import SquareFree.QueryBatchBank
+
+@[expose] public section
+
 namespace SquareFreeLists.QueryBatch
 set_option maxHeartbeats 4000000
-private def level3_0 : ℕ → Bucket := (forkB 28 (forkB 14 (forkB 7 (forkB 3 (forkB 1 (unitB 0x429975973 0x0 0x7 0x2 0x4 0x0)
+def level3_0 : ℕ → Bucket := (forkB 28 (forkB 14 (forkB 7 (forkB 3 (forkB 1 (unitB 0x429975973 0x0 0x7 0x2 0x4 0x0)
 (forkB 2 (unitB 0x422974973 0x0 0x1 0x0 0x24 0x1)
 (unitB 0x42f974973 0x0 0x1 0x0 0x24 0x300000002)))
 (forkB 5 (forkB 4 (unitB 0x449977974 0x1 0x20 0x2 0x4 0x60000000500000004)

@@ -1,4 +1,9 @@
-import SquareFree.MixedCapTest
+module
+
+public import SquareFree.MixedCapTest
+
+@[expose] public section
+
 namespace SquareFreeLists.Bank
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000

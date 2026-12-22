@@ -17,9 +17,9 @@ def modules():
         source = Path(*name.split(".")).with_suffix(".lean")
         with source.open(encoding="utf-8") as stream:
             for line in stream:
-                if line.startswith("import SquareFree."):
-                    visit(line.split()[1])
-                elif line.strip() and not line.startswith("import "):
+                if line.startswith("public import SquareFree."):
+                    visit(line.split()[2])
+                elif line.strip() and not line.startswith(("module", "public import ")):
                     break
         ordered.append(name)
 
@@ -39,6 +39,7 @@ def main():
         batch = targets[start:start + args.j]
         print(f"[{start + 1}–{start + len(batch)}/{len(targets)}]", *batch, flush=True)
         subprocess.run(["lake", "build", *batch], check=True)
+    subprocess.run(["lake", "build", "Challenge", "Solution"], check=True)
     subprocess.run(["lake", "env", "lean", "-j2", "Check.lean"], check=True)
 
 

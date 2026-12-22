@@ -1,4 +1,8 @@
-import SquareFree.EchoSpec
+module
+
+public import SquareFree.EchoSpec
+
+@[expose] public section
 
 namespace SquareFreeLists.Echo
 open Bank Packed

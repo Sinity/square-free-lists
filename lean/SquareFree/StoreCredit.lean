@@ -1,5 +1,9 @@
-import SquareFree.StoreProof
-import SquareFree.RowCostActual
+module
+
+public import SquareFree.StoreProof
+public import SquareFree.RowCostActual
+
+@[expose] public section
 
 namespace SquareFreeLists.Bank
 open Graph GraphDag Scaling

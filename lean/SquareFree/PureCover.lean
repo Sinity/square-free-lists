@@ -1,5 +1,9 @@
-import SquareFree.Core
-import SquareFree.PureIndex
+module
+
+public import SquareFree.Core
+public import SquareFree.PureIndex
+
+@[expose] public section
 
 namespace SquareFreeLists.CircularEnum
 set_option maxRecDepth 32768 in

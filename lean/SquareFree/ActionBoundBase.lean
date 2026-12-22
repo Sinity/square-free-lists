@@ -1,5 +1,9 @@
-import SquareFree.StoreCredit
-import SquareFree.QueryBatch
+module
+
+public import SquareFree.StoreCredit
+public import SquareFree.QueryBatch
+
+@[expose] public section
 
 namespace SquareFreeLists.Actual
 open Bank Graph GraphDag Scaling

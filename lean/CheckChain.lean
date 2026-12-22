@@ -1,5 +1,10 @@
-import SquareFree.Final
-import SquareFree.QueryBatchAll
+module
+
+public import SquareFree.Final
+public import SquareFree.QueryBatchAll
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 /-!
 # Reducing list comparison to the first departure from a ternary alphabet
@@ -45,7 +50,7 @@ def H2 : Prop :=
 variable {α : Type} {n : ℕ}
 
 /-- Partition continuations by their first letter, including the empty tail. -/
-theorem sumBranches (L : Fin (n+1) → Finset α) (P : List α → Prop) :
+private theorem sumBranches (L : Fin (n+1) → Finset α) (P : List α → Prop) :
     (univ.filter (fun f : (i : Fin (n+1)) → ↥(L i) =>
       P (List.ofFn (fun i => (f i).val)))).card =
       ∑ a ∈ L 0, (univ.filter (fun f : (i : Fin n) → ↥(L i.succ) =>
@@ -81,7 +86,7 @@ theorem sumBranches (L : Fin (n+1) → Finset α) (P : List α → Prop) :
 
 /-- Replacing a partial injection on the available set by a bound on its
 complement avoids choosing a bijection separately for each vertex. -/
-theorem cover {B C : Finset α} {e : α → Fin 3} (hB : B.card = 3) (hC : C ⊆ B)
+private theorem cover {B C : Finset α} {e : α → Fin 3} (hB : B.card = 3) (hC : C ⊆ B)
     (he : Set.InjOn e (C : Set α)) (R : Fin 3 → ℕ) (V : α → ℕ)
     (hit : ∀ a ∈ C, R (e a) ≤ V a)
     (miss : ∀ a ∈ B, a ∉ C → ∀ x, R x ≤ V a) :
@@ -140,7 +145,7 @@ theorem good_ofFn_iff (w : Fin n → α) :
   congr 1
   omega
 
-theorem short_binary {t : List (Fin 3)} {c : Fin 3}
+private theorem short_binary {t : List (Fin 3)} {c : Fin 3}
     (hg : ∀ x u y : List (Fin 3), u ≠ [] → t ≠ x ++ u ++ u ++ y)
     (hc : c ∉ t) : t.length ≤ 3 := by
   match t with
@@ -162,7 +167,7 @@ theorem short_binary {t : List (Fin 3)} {c : Fin 3}
     subst z v
     exact (hg [] [x,y] r (by simp) rfl).elim
 
-theorem new_digit (F : List (Fin 3) → ℕ)
+private theorem new_digit (F : List (Fin 3) → ℕ)
     (bad : ∀ t, ¬ (∀ x u y : List (Fin 3), u ≠ [] → t ≠ x ++ u ++ u ++ y) → F t = 0)
     (rename : ∀ (π : Equiv.Perm (Fin 3)) t, F (t.map π) = F t)
     (h₀ : F [0,1,0] ≤ F [0,1,2])
@@ -215,7 +220,7 @@ theorem new_digit (F : List (Fin 3) → ℕ)
   simp [hfix]
 
 /-- A family of square-free continuations is invariant under relabelling. -/
-theorem renameCount (π : Equiv.Perm (Fin 3)) (t : List (Fin 3)) (k : ℕ) :
+private theorem renameCount (π : Equiv.Perm (Fin 3)) (t : List (Fin 3)) (k : ℕ) :
     let good := fun w : List (Fin 3) => ∀ x u y : List (Fin 3), u ≠ [] → w ≠ x ++ u ++ u ++ y
     let F := fun s : List (Fin 3) =>
       (univ.filter (fun f : Fin k → Fin 3 => good (s ++ List.ofFn f))).card
@@ -319,7 +324,7 @@ theorem main : H1 → H2 → (∀ (n : ℕ), 1 ≤ n → ∀ (α : Type) (L : Fi
         have same : t.map d = t.map e := by
           apply List.map_inj_left.mpr
           intro x hx
-          exact if_neg (show x ≠ a from fun eq => fresh (eq ▸ hx))
+          exact ite_eq_right (show x ≠ a from fun eq => fresh (eq ▸ hx))
         have dis (x : α) (hx : x ∈ t) : e x ≠ b :=
           fun eq => hb (List.mem_map.mpr ⟨x,hx,eq⟩)
         have hd : ∀ x ∈ t ++ [a], ∀ y ∈ t ++ [a], d x = d y → x = y := by
@@ -334,7 +339,7 @@ theorem main : H1 → H2 → (∀ (n : ℕ), 1 ≤ n → ∀ (α : Type) (L : Fi
             simp [d,show y ≠ a from fun eq => fresh (eq ▸ hy),(dis _ hy).symm]
           · exact fun _ => hx.trans hy.symm
         have h := ih S hs (t ++ [a]) d hd
-        have h₃ : d a = b := if_pos rfl
+        have h₃ : d a = b := ite_eq_left rfl
         rw [List.map_append,same,List.map_singleton,h₃] at h
         exact (new_digit (fun s => F s k) (bad k) (fun π s => renameCount π s k)
           (h₁ k) hb c).trans h
@@ -377,7 +382,7 @@ private theorem charged {p : ℕ} {β : ℝ} {W ρ : ℕ → ℝ}
         q b = d.q ∧ h b = d.h ∧ pay b = d.firstBill L.length p β W ρ M := by
     have ex := Reset.of_firstErrors hb
     refine ⟨ex.choose,ex.choose_spec,?_,?_,?_,?_,?_⟩ <;>
-      simp only [t,echo,q,h,pay,chosen,dif_pos ex]
+      simp only [t,echo,q,h,pay,chosen,dite_eq_left ex]
   have result : H [] ≤ (count L : ℝ) := by
     refine treeBoundEcho L H fee (echoBudget L.length p W ρ) (passes p)
       t echo pay q h (echoStart p) hβ (echoBudget_nonneg hw hr) step leaf ?_ ?_
@@ -416,7 +421,8 @@ private theorem charged {p : ℕ} {β : ℝ} {W ρ : ℕ → ℝ}
         exact second v hv
   exact result
 
-private def forced (t : List α) := t.map (fun a => ({a} : Finset α))
+/-- The lists that allow only the word `t`. -/
+def forced (t : List α) := t.map (fun a => ({a} : Finset α))
 
 private theorem forced_words (t : List α) (L : List (Finset α)) :
     words (forced t ++ L) = (words L).image (fun w => t ++ w) := by
@@ -526,7 +532,7 @@ theorem first_departure (D : Certificate.Data α ι) (chk : Checks D)
   let V (u : List α) := if u.length ≤ t.length ∧ Good u then X
     else H D u (Q.length-u.length)
   let f (u : List α) := bill D u (Q.length-u.length)
-  have root : V [] = X := if_pos ⟨by simp, by intro r s y h e; simp [h] at e⟩
+  have root : V [] = X := ite_eq_left ⟨by simp, by intro r s y h e; simp [h] at e⟩
   have hw (j : ℕ) : 0 ≤ D.scales.W j := (D.scales.hW _).le
   change X ≤ (count Q : ℝ)
   rw [← root]
@@ -536,7 +542,7 @@ theorem first_departure (D : Certificate.Data α ι) (chk : Checks D)
     have hl : t.length < u.length := by
       rw [length_of_mem_words hu]
       simp [Q,forced]
-    rw [show V u = H D u 0 by unfold V; rw [if_neg (fun h => hl.not_ge h.1),length_of_mem_words hu,Nat.sub_self]]
+    rw [show V u = H D u 0 by unfold V; rw [ite_eq_right (fun h => hl.not_ge h.1),length_of_mem_words hu,Nat.sub_self]]
     rw [H]
     split
     · exact (leaf_value gu).le
@@ -550,12 +556,12 @@ theorem first_departure (D : Certificate.Data α ι) (chk : Checks D)
         have := h.length_le
         simp only [List.length_append,List.length_singleton] at this
         omega
-      rw [sum_singleton, if_pos hp]
+      rw [sum_singleton, ite_eq_left hp]
       have zf : f (u ++ [a]) = 0 := free D nf _
       rw [zf,sub_zero]
       change V u ≤ max (V (u ++ [a])) 0
       unfold V
-      rw [if_pos ⟨hle,gu⟩,if_pos ⟨h.length_le,gn⟩]
+      rw [ite_eq_left ⟨hle,gu⟩,ite_eq_left ⟨h.length_le,gn⟩]
       exact le_max_left _ _
     · subst u
       have hp : IsPure 13 t := Or.inl ht.le
@@ -566,9 +572,9 @@ theorem first_departure (D : Certificate.Data α ι) (chk : Checks D)
       have qlen : Q.length-(t ++ [d]).length = L.length := by
         simp [Q,forced]; omega
       have htop : t.length < (t ++ [d]).length := by simp
-      rw [sum_singleton,if_pos (new_passes hp hg hn)]
-      simp only [V,f,if_pos (show t.length ≤ t.length ∧ Good t from ⟨le_rfl,hg⟩),
-        if_neg (show ¬((t ++ [d]).length ≤ t.length ∧ Good (t ++ [d])) from
+      rw [sum_singleton,ite_eq_left (new_passes hp hg hn)]
+      simp only [V,f,ite_eq_left (show t.length ≤ t.length ∧ Good t from ⟨le_rfl,hg⟩),
+        ite_eq_right (show ¬((t ++ [d]).length ≤ t.length ∧ Good (t ++ [d])) from
           fun h => htop.not_ge h.1),qlen]
       have hsuf : retained 13 t <:+ t := List.drop_suffix _ _
       exact (value_suffix_le (snoc_suffix hsuf z) L.length).trans (chk.seed t hp hg d hf z hs _)
@@ -578,7 +584,7 @@ theorem first_departure (D : Certificate.Data α ι) (chk : Checks D)
       have hleft : V u = H D u (R.length+1) := by simp [V,hl.not_ge,hu']
       have hright (a : α) : V (u ++ [a]) = H D (u ++ [a]) R.length := by
         have h : ¬ (u ++ [a]).length ≤ t.length := by simp; omega
-        exact (if_neg (fun h' => h h'.1)).trans (congrArg (H D (u ++ [a])) (hlen a))
+        exact (ite_eq_right (fun h' => h h'.1)).trans (congrArg (H D (u ++ [a])) (hlen a))
       simp only [hleft, hright, f, hlen]
       exact step D chk u gu B (hL _ hB) _
   · refine net_cap Q V f value (fun s _ => D.M s) D.scales.hW value_nonneg
@@ -586,12 +592,12 @@ theorem first_departure (D : Certificate.Data α ι) (chk : Checks D)
     · intro b hb
       obtain ⟨hk,hbad,_,_,_,u,a,_,_,gu,_,rfl⟩ := mem_firstErrors.mp hb
       unfold V
-      rw [if_neg (fun h => hbad h.2)]
+      rw [ite_eq_right (fun h => hbad h.2)]
       exact chk.cap u gu a hk _
     · intro b hb hj
       obtain ⟨hk,hbad,_,_,_,u,a,_,_,gu,_,rfl⟩ := mem_firstErrors.mp hb
       unfold V
-      rw [if_neg (fun h => hbad h.2)]
+      rw [ite_eq_right (fun h => hbad h.2)]
       exact chk.short u gu a hk _ hj
 
 /-- Specialization of the checked certificate to the proposed second
@@ -885,7 +891,7 @@ theorem fresh_of (h₁ : H1) (h₂ : H2) {α : Type} (k : ℕ)
   have same : t.map d = t.map e := by
     apply List.map_inj_left.mpr
     intro x hx
-    exact if_neg (show x ≠ a from fun eq => fresh (eq ▸ hx))
+    exact ite_eq_right (show x ≠ a from fun eq => fresh (eq ▸ hx))
   have dis (x : α) (hx : x ∈ t) : e x ≠ b :=
     fun eq => hb (List.mem_map.mpr ⟨x,hx,eq⟩)
   have hd : ∀ x ∈ t ++ [a], ∀ y ∈ t ++ [a], d x = d y → x = y := by
@@ -900,7 +906,7 @@ theorem fresh_of (h₁ : H1) (h₂ : H2) {α : Type} (k : ℕ)
       simp [d,show y ≠ a from fun eq => fresh (eq ▸ hy),(dis _ hy).symm]
     · exact fun _ => hx.trans hy.symm
   have h := ih S hs (t ++ [a]) d hd
-  have h₃ : d a = b := if_pos rfl
+  have h₃ : d a = b := ite_eq_left rfl
   rw [List.map_append,same,List.map_singleton,h₃] at h
   exact (new_digit (fun s => F s k) (bad k) (fun π s => renameCount π s k)
     (h₁ k) hb c).trans h
@@ -1038,22 +1044,22 @@ theorem path {α : Type} (h₁ : H1) (h₂ : H2) (B : Finset α) (g : Fin 3 → 
             apply hpR
             rw [← einj a haB p hpB h]
             exact (mem_inter.mp ha).1
-          simp only [Rr', if_neg hne]
+          simp only [Rr', ite_eq_right hne]
           exact hit a haB
         · intro a ha hn x
           have haB : a ∉ B := fun h => hn (mem_inter.mpr ⟨ha, h⟩)
           by_cases hx : x = e p
-          · simp only [Rr', if_pos hx]
+          · simp only [Rr', ite_eq_left hx]
             exact miss a haB (f 0)
-          · simp only [Rr', if_neg hx]
+          · simp only [Rr', ite_eq_right hx]
             exact miss a haB x
       have hsum' : ∑ x, Rr' x = ∑ x, Rr x + Rr (f 0) := by
         have hx : ∀ x, Rr' x = Rr x + if x = e p then Rr (f 0) else 0 := by
           intro x
           by_cases hx : x = e p
-          · simp only [Rr', if_pos hx]
+          · simp only [Rr', ite_eq_left hx]
             rw [hx, hzero, zero_add]
-          · simp only [Rr', if_neg hx, add_zero]
+          · simp only [Rr', ite_eq_right hx, add_zero]
         rw [sum_congr rfl (fun x _ => hx x), sum_add_distrib, sum_ite_eq' univ (e p)]
         simp
       rw [hsum', ← hsumR, ← hsumV, heq] at key
@@ -1186,9 +1192,3 @@ theorem unconditional (n : ℕ) (hn : 1 ≤ n) (α : Type) (L : Fin n → Finset
   rigidity SquareFreeLists.Rooted.h1 SquareFreeLists.Rooted.h2 n hn α L hL heq
 
 end SquareFreeRigidity
-
-#print axioms SquareFreeLists.Rooted.h1
-#print axioms SquareFreeLists.Rooted.h2
-#print axioms SquareFreeLists.Rooted.by_reduction
-#print axioms SquareFreeRigidity.unconditional
-#print axioms SquareFreeRigidity.ternaryCount_pos

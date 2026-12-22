@@ -1,4 +1,9 @@
-import SquareFree.OrientationDefs
+module
+
+public import SquareFree.OrientationDefs
+
+@[expose] public section
+
 set_option exponentiation.threshold 512
 set_option maxRecDepth 4096
 
@@ -62,8 +67,8 @@ private theorem broad_lt {p : ℕ} (n : ℕ) (hp : p < 2^368) :
 
 def Small (n V : ℕ) := ∀ i < n, ∀ k < 23, readSlot 16 (23*i+k) V < 8192
 
-private def lastVal (V j : ℕ) := readSlot 16 (23*j+22) V
-private def numerator (V j : ℕ) := 89531926179 * lastVal V j + 68719476735
+def lastVal (V j : ℕ) := readSlot 16 (23*j+22) V
+def numerator (V j : ℕ) := 89531926179 * lastVal V j + 68719476735
 
 private theorem hx (V n : ℕ) : (V >>> 352) &&& broadcast n 65535 =
     pack (2^368) n (lastVal V) := by
@@ -166,7 +171,7 @@ private theorem flat {P : ℕ → Prop} (h : ∀ i < n, ∀ k < 23, P (23*i+k)) 
   intro j hj
   simpa only [Nat.div_add_mod] using h (j/23) (by omega) (j%23) (by omega)
 
-private def sums (n V j : ℕ) :=
+def sums (n V j : ℕ) :=
   readSlot 16 j (first n V) + readSlot 16 j (first n V &&& broadcast n twiceMask) +
     readSlot 16 j (terminal n V)
 

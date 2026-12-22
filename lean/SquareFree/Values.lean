@@ -1,36 +1,40 @@
-import SquareFree.Reader
-import SquareFree.Values0
-import SquareFree.Values1
-import SquareFree.Values2
-import SquareFree.Values3
-import SquareFree.Values4
-import SquareFree.Values5
-import SquareFree.Values6
-import SquareFree.Values7
-import SquareFree.Values8
-import SquareFree.Values9
-import SquareFree.Values10
-import SquareFree.Values11
-import SquareFree.Values12
-import SquareFree.Values13
-import SquareFree.Values14
-import SquareFree.Values15
-import SquareFree.Values16
-import SquareFree.Values17
-import SquareFree.Values18
-import SquareFree.Values19
-import SquareFree.Values20
-import SquareFree.Values21
-import SquareFree.Values22
-import SquareFree.Values23
-import SquareFree.Values24
-import SquareFree.Values25
-import SquareFree.Values26
-import SquareFree.Values27
-import SquareFree.Values28
-import SquareFree.Values29
-import SquareFree.Values30
-import SquareFree.Values31
+module
+
+public import SquareFree.Reader
+public import SquareFree.Values0
+public import SquareFree.Values1
+public import SquareFree.Values2
+public import SquareFree.Values3
+public import SquareFree.Values4
+public import SquareFree.Values5
+public import SquareFree.Values6
+public import SquareFree.Values7
+public import SquareFree.Values8
+public import SquareFree.Values9
+public import SquareFree.Values10
+public import SquareFree.Values11
+public import SquareFree.Values12
+public import SquareFree.Values13
+public import SquareFree.Values14
+public import SquareFree.Values15
+public import SquareFree.Values16
+public import SquareFree.Values17
+public import SquareFree.Values18
+public import SquareFree.Values19
+public import SquareFree.Values20
+public import SquareFree.Values21
+public import SquareFree.Values22
+public import SquareFree.Values23
+public import SquareFree.Values24
+public import SquareFree.Values25
+public import SquareFree.Values26
+public import SquareFree.Values27
+public import SquareFree.Values28
+public import SquareFree.Values29
+public import SquareFree.Values30
+public import SquareFree.Values31
+
+@[expose] public section
 
 namespace SquareFreeLists.Bank
 open GraphDag

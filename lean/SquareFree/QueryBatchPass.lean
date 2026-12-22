@@ -1,5 +1,10 @@
-import SquareFree.QueryBatchCover
-import SquareFree.FastPivot
+module
+
+public import SquareFree.QueryBatchCover
+public import SquareFree.FastPivot
+
+@[expose] public section
+
 namespace SquareFreeLists.Route
 
 open Bank GraphDag.Cut

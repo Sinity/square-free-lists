@@ -1,4 +1,9 @@
-import SquareFree.RowCostPart3Chunk1
+module
+
+public import SquareFree.RowCostPart3Chunk1
+
+@[expose] public section
+
 namespace SquareFreeLists.RowCost
 open Graph GraphDag Bank
 set_option maxRecDepth 16384

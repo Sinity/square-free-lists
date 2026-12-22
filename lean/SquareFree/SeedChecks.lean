@@ -1,8 +1,12 @@
-import SquareFree.Pure
-import SquareFree.Seed
-import SquareFree.Store
-import SquareFree.RowCostActual
-import SquareFree.EchoSpec
+module
+
+public import SquareFree.Pure
+public import SquareFree.Seed
+public import SquareFree.Store
+public import SquareFree.RowCostActual
+public import SquareFree.EchoSpec
+
+@[expose] public section
 
 namespace SquareFreeLists.SeedChecks
 open Reversal Transport Graph

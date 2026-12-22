@@ -1,5 +1,10 @@
-import SquareFree.QueryBatchPass
-import SquareFree.Store
+module
+
+public import SquareFree.QueryBatchPass
+public import SquareFree.Store
+
+@[expose] public section
+
 namespace SquareFreeLists.QueryBatch
 open Bank
 set_option maxHeartbeats 12000000

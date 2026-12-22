@@ -1,9 +1,13 @@
-import SquareFree.Core
-import SquareFree.PureCover
-import SquareFree.PurePrices0
-import SquareFree.PurePrices1
-import SquareFree.PurePrices2
-import SquareFree.PurePrices3
+module
+
+public import SquareFree.Core
+public import SquareFree.PureCover
+public import SquareFree.PurePrices0
+public import SquareFree.PurePrices1
+public import SquareFree.PurePrices2
+public import SquareFree.PurePrices3
+
+@[expose] public section
 
 namespace SquareFreeLists.Q18
 open CircularEnum CircularSingle

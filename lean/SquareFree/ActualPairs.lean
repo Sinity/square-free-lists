@@ -1,4 +1,8 @@
-import SquareFree.ActionBound
+module
+
+public import SquareFree.ActionBound
+
+@[expose] public section
 
 namespace SquareFreeLists.Actual
 open Bank Graph GraphDag Scaling
@@ -44,7 +48,7 @@ private theorem pivot_exclusive {s : State 13} {a b : Action} (hab : Pair s a b)
   intro ha hb
   exact Finset.disjoint_left.mp hab.2.2 (of_decide_eq_true ha).2 (of_decide_eq_true hb).2
 
-private def cost (t x : ℕ) (left : Prop) [Decidable left] (r : ℕ) (m : Bool) : ℕ :=
+def cost (t x : ℕ) (left : Prop) [Decidable left] (r : ℕ) (m : Bool) : ℕ :=
   let y := t - x
   let z := max x y
   if r = 3 then (if m then x else z)

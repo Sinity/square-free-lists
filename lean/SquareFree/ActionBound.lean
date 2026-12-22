@@ -1,5 +1,9 @@
-import SquareFree.ActionBoundBase
-import SquareFree.ActualTables
+module
+
+public import SquareFree.ActionBoundBase
+public import SquareFree.ActualTables
+
+@[expose] public section
 
 namespace SquareFreeLists.Actual
 open Bank Graph GraphDag Scaling

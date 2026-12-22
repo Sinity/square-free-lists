@@ -1,5 +1,9 @@
-import SquareFree.Pure
-import SquareFree.OrientationDefs
+module
+
+public import SquareFree.Pure
+public import SquareFree.OrientationDefs
+
+@[expose] public section
 
 namespace SquareFreeLists.Actual
 open Graph Scaling Bank
@@ -7,7 +11,7 @@ noncomputable section
 
 /-- The first 21 scale changes are exact. At the bridge the new grid was
 rounded down to permit the same total as the stored stationary lane. -/
-private def scaleTest (k : ℕ) : Bool :=
+def scaleTest (k : ℕ) : Bool :=
   decide (grid (k+1) * Q18.stepDen k ≤
       (if Orientation.twice k then 2 else 1) * grid k * Q18.stepNum k)
 

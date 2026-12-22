@@ -1,5 +1,9 @@
-import SquareFree.Core
-import SquareFree.PureLabels
+module
+
+public import SquareFree.Core
+public import SquareFree.PureLabels
+
+@[expose] public section
 
 namespace SquareFreeLists.CircularEnum
 open Reversal LongError

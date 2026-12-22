@@ -1,36 +1,40 @@
-import SquareFree.Values
-import SquareFree.Alpha0
-import SquareFree.Alpha1
-import SquareFree.Alpha2
-import SquareFree.Alpha3
-import SquareFree.Alpha4
-import SquareFree.Alpha5
-import SquareFree.Alpha6
-import SquareFree.Alpha7
-import SquareFree.Alpha8
-import SquareFree.Alpha9
-import SquareFree.Alpha10
-import SquareFree.Alpha11
-import SquareFree.Alpha12
-import SquareFree.Alpha13
-import SquareFree.Alpha14
-import SquareFree.Alpha15
-import SquareFree.Alpha16
-import SquareFree.Alpha17
-import SquareFree.Alpha18
-import SquareFree.Alpha19
-import SquareFree.Alpha20
-import SquareFree.Alpha21
-import SquareFree.Alpha22
-import SquareFree.Alpha23
-import SquareFree.Alpha24
-import SquareFree.Alpha25
-import SquareFree.Alpha26
-import SquareFree.Alpha27
-import SquareFree.Alpha28
-import SquareFree.Alpha29
-import SquareFree.Alpha30
-import SquareFree.Alpha31
+module
+
+public import SquareFree.Values
+public import SquareFree.Alpha0
+public import SquareFree.Alpha1
+public import SquareFree.Alpha2
+public import SquareFree.Alpha3
+public import SquareFree.Alpha4
+public import SquareFree.Alpha5
+public import SquareFree.Alpha6
+public import SquareFree.Alpha7
+public import SquareFree.Alpha8
+public import SquareFree.Alpha9
+public import SquareFree.Alpha10
+public import SquareFree.Alpha11
+public import SquareFree.Alpha12
+public import SquareFree.Alpha13
+public import SquareFree.Alpha14
+public import SquareFree.Alpha15
+public import SquareFree.Alpha16
+public import SquareFree.Alpha17
+public import SquareFree.Alpha18
+public import SquareFree.Alpha19
+public import SquareFree.Alpha20
+public import SquareFree.Alpha21
+public import SquareFree.Alpha22
+public import SquareFree.Alpha23
+public import SquareFree.Alpha24
+public import SquareFree.Alpha25
+public import SquareFree.Alpha26
+public import SquareFree.Alpha27
+public import SquareFree.Alpha28
+public import SquareFree.Alpha29
+public import SquareFree.Alpha30
+public import SquareFree.Alpha31
+
+@[expose] public section
 
 namespace SquareFreeLists.Bank
 open GraphDag

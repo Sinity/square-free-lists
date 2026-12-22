@@ -1,5 +1,9 @@
-import SquareFree.Core
-import SquareFree.PureColumns
+module
+
+public import SquareFree.Core
+public import SquareFree.PureColumns
+
+@[expose] public section
 
 namespace SquareFreeLists.Q18
 open SquareFreeLists.Packed SquareFreeLists.Signed

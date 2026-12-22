@@ -1,4 +1,8 @@
-import SquareFree.ActualStep
+module
+
+public import SquareFree.ActualStep
+
+@[expose] public section
 
 namespace SquareFreeLists.Actual
 open Graph Scaling Bank

@@ -1,6 +1,10 @@
-import SquareFree.Echo
-import SquareFree.RowCostData
-import SquareFree.Pure
+module
+
+public import SquareFree.Echo
+public import SquareFree.RowCostData
+public import SquareFree.Pure
+
+@[expose] public section
 
 namespace SquareFreeLists.Echo
 open Bank Graph GraphDag Packed

@@ -1,4 +1,9 @@
-import SquareFree.DAG
+module
+
+public import SquareFree.DAG
+
+@[expose] public section
+
 namespace SquareFreeLists.GraphDag.Cut
 open Graph
 
@@ -218,6 +223,7 @@ theorem match_step {r : Row} (hs : D.contains s) (ha : Loose s a) (hq : 2 ≤ q)
     · rw [if_pos e,min_eq_right (by omega),pack_step,next_win (by omega) e]
     · simp [show q = 13 by omega]
 
+set_option maxHeartbeats 2000000 in
 theorem prefix_mem (w : ℕ → ℕ) (hs : D.contains s) (ha : Loose s a) {k : ℕ} (hl : k+2 ≤ 14) :
     ∃ r, (⟨stage D s a (k+2),r⟩ : Prefix) ∈ layer D w k ∧ Match D w s a (k+2) r := by
   induction k with
@@ -229,6 +235,7 @@ theorem prefix_mem (w : ℕ → ℕ) (hs : D.contains s) (ha : Loose s a) {k : �
       ⟨_,step_mem w hs ha (q:=k+2) (by omega) (by omega),rfl⟩⟩,
       match_step hs ha (by omega) (by omega) hr⟩
 
+set_option maxHeartbeats 2000000 in
 theorem suffix_mem {k : ℕ} {r : Row} (hs : D.contains s) (ha : Loose s a) (hq : 2 ≤ q)
     (hl : q+k = 14) (hr : Match D w s a q r) :
     ∃ u ∈ suffixes D w k q (stage D s a q), Match D w s a 14 (r.add u.r) ∧

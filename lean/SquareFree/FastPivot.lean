@@ -1,4 +1,9 @@
-import SquareFree.Blocks
+module
+
+public import SquareFree.Blocks
+
+@[expose] public section
+
 set_option maxHeartbeats 85000
 namespace SquareFreeLists.FastPivot
 open Packed

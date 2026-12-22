@@ -1,6 +1,11 @@
-import SquareFree.Blocks
-import SquareFree.Cut
-import SquareFree.DAGProof
+module
+
+public import SquareFree.Blocks
+public import SquareFree.Cut
+public import SquareFree.DAGProof
+
+@[expose] public section
+
 namespace SquareFreeLists.Route
 open Packed
 

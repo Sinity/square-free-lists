@@ -1,8 +1,12 @@
-import SquareFree.Pure
-import SquareFree.DAG
-import SquareFree.AlphaSetup
-import SquareFree.RowCost
-import SquareFree.Prices
+module
+
+public import SquareFree.Pure
+public import SquareFree.DAG
+public import SquareFree.AlphaSetup
+public import SquareFree.RowCost
+public import SquareFree.Prices
+
+@[expose] public section
 
 namespace SquareFreeLists.Actual
 open Graph Scaling
