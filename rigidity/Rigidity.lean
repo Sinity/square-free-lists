@@ -7,12 +7,177 @@ For three-letter lists that do not depend on the letters chosen so far, the
 number of compatible square-free words equals the ternary count only if every
 list is the same set. The proof uses the two rooted comparisons `H1` and `H2`
 of the reduction `R2` of the Left to Solve problem
-`square-free-words-from-three-letter-lists`, and the existence of a ternary
-square-free word of the given length.
+`square-free-words-from-three-letter-lists`.
 
 The first part repeats the catalogue definitions and the lemmas of that
-reduction. The new material starts at `good`.
+reduction. The new material starts at `good`. The namespace `Thue` proves that
+ternary square-free words of every length exist, by taking differences of the
+Thue–Morse sequence.
 -/
+
+/-! ## Thue's theorem -/
+
+namespace Thue
+
+def tm (n : Nat) : Nat :=
+  if n = 0 then 0
+  else if n % 2 = 0 then tm (n / 2)
+  else 1 - tm (n / 2)
+termination_by n
+
+theorem tm_le_one (n : Nat) : tm n ≤ 1 := by
+  unfold tm
+  split
+  · omega
+  · split
+    · have := tm_le_one (n / 2)
+      omega
+    · omega
+termination_by n
+
+theorem tm_two_mul (k : Nat) : tm (2 * k) = tm k := by
+  by_cases hk : k = 0
+  · subst hk; rfl
+  · conv => lhs; unfold tm
+    have h1 : ¬ (2 * k = 0) := by omega
+    have h2 : (2 * k) % 2 = 0 := by omega
+    have h3 : (2 * k) / 2 = k := by omega
+    simp [h1, h2, h3]
+
+theorem tm_two_mul_add_one (k : Nat) : tm (2 * k + 1) = 1 - tm k := by
+  conv => lhs; unfold tm
+  have h3 : (2 * k + 1) / 2 = k := by omega
+  simp [h3]
+
+theorem tm_even_pair (k : Nat) : tm (2 * k) + tm (2 * k + 1) = 1 := by
+  rw [tm_two_mul, tm_two_mul_add_one]
+  have := tm_le_one k
+  omega
+
+def TmOverlap (L i : Nat) : Prop :=
+  ∀ m, m ≤ L → tm (i + m) = tm (i + L + m)
+
+theorem tm_no_overlap (L : Nat) (hL : 0 < L) : ∀ i, ¬ TmOverlap L i := by
+  by_cases hodd : L % 2 = 1
+  · intro i hov
+    have hstep : ∀ m, m < L → tm (i + m) + tm (i + m + 1) = 1 := by
+      intro m hm
+      by_cases he : (i + m) % 2 = 0
+      · let k := (i + m) / 2
+        have hk0 : i + m = 2 * k := by omega
+        rw [hk0]
+        exact tm_even_pair k
+      · let k := (i + L + m) / 2
+        have hk0 : i + L + m = 2 * k := by omega
+        have hk1 : i + L + (m + 1) = 2 * k + 1 := by omega
+        have e0 := hov m (by omega)
+        have e1 := hov (m + 1) (by omega)
+        have heq1 : i + m + 1 = i + (m + 1) := by omega
+        rw [e0, heq1, e1, hk0, hk1]
+        exact tm_even_pair k
+    have halt : ∀ m, m ≤ L →
+        (m % 2 = 0 → tm (i + m) = tm i) ∧ (m % 2 = 1 → tm (i + m) + tm i = 1) := by
+      intro m
+      induction m with
+      | zero =>
+        intro _
+        simp
+      | succ m ih =>
+        intro hm
+        have ⟨ih0, ih1⟩ := ih (by omega)
+        have hs := hstep m (by omega)
+        have heq : i + (m + 1) = i + m + 1 := by omega
+        rw [heq]
+        omega
+    have hL1 := (halt L (Nat.le_refl L)).2 hodd
+    have h0 := hov 0 (by omega)
+    simp only [Nat.add_zero] at h0
+    omega
+  · intro i hov
+    let M := L / 2
+    have hLM : L = 2 * M := by omega
+    have hMpos : 0 < M := by omega
+    have hMlt : M < L := by omega
+    let j := i / 2
+    have hsub : TmOverlap M j := by
+      by_cases hi : i % 2 = 0
+      · have hij : i = 2 * j := by omega
+        intro s hs
+        have e := hov (2 * s) (by omega)
+        have a1 : i + 2 * s = 2 * (j + s) := by omega
+        have a2 : i + L + 2 * s = 2 * (j + M + s) := by omega
+        rw [a1, a2, tm_two_mul, tm_two_mul] at e
+        exact e
+      · have hij : i = 2 * j + 1 := by omega
+        intro s hs
+        by_cases hsM : s < M
+        · have e := hov (2 * s) (by omega)
+          have a1 : i + 2 * s = 2 * (j + s) + 1 := by omega
+          have a2 : i + L + 2 * s = 2 * (j + M + s) + 1 := by omega
+          rw [a1, a2, tm_two_mul_add_one, tm_two_mul_add_one] at e
+          have b1 := tm_le_one (j + s)
+          have b2 := tm_le_one (j + M + s)
+          omega
+        · have hs_eq : s = M := by omega
+          rw [hs_eq]
+          have e := hov (2 * M - 1) (by omega)
+          have a1 : i + (2 * M - 1) = 2 * (j + M) := by omega
+          have a2 : i + L + (2 * M - 1) = 2 * (j + M + M) := by omega
+          rw [a1, a2, tm_two_mul, tm_two_mul] at e
+          exact e
+    exact tm_no_overlap M hMpos j hsub
+termination_by L
+
+def thueWord (n : Nat) : Fin 3 :=
+  ⟨tm (n + 1) + 1 - tm n, by
+    have := tm_le_one n
+    have := tm_le_one (n + 1)
+    omega⟩
+
+theorem thueWord_squareFree (start len : Nat) (hlen : 0 < len) :
+    ∃ j : Fin len, thueWord (start + j.val) ≠ thueWord (start + len + j.val) := by
+  apply Classical.byContradiction
+  intro hno
+  have hall : ∀ k, k < len → (thueWord (start + k)).val = (thueWord (start + len + k)).val := by
+    intro k hk
+    apply Classical.byContradiction
+    intro hne
+    apply hno
+    refine ⟨⟨k, hk⟩, ?_⟩
+    intro heq
+    exact hne (congrArg Fin.val heq)
+  have htele : ∀ m, m ≤ len →
+      tm (start + m) + tm (start + len) = tm (start + len + m) + tm start := by
+    intro m
+    induction m with
+    | zero =>
+      intro _
+      simp [Nat.add_comm]
+    | succ m ih =>
+      intro hm
+      have ihm := ih (by omega)
+      have eqm := hall m (by omega)
+      simp only [thueWord] at eqm
+      have b1 := tm_le_one (start + m)
+      have b2 := tm_le_one (start + m + 1)
+      have b3 := tm_le_one (start + len + m)
+      have b4 := tm_le_one (start + len + m + 1)
+      have a1 : start + (m + 1) = start + m + 1 := by omega
+      have a2 : start + len + (m + 1) = start + len + m + 1 := by omega
+      rw [a1, a2]
+      omega
+  have htop := htele len (Nat.le_refl len)
+  have b0 := tm_le_one start
+  have b1 := tm_le_one (start + len)
+  have b2 := tm_le_one (start + len + len)
+  have hsame : tm (start + len) = tm start := by omega
+  have hov : TmOverlap len start := by
+    intro m hm
+    have hm_eq := htele m hm
+    omega
+  exact tm_no_overlap len hlen start hov
+
+end Thue
 
 namespace OMA.S_square_free_words_from_three_letter_lists
 
@@ -538,10 +703,18 @@ theorem path {α : Type} (h₁ : H1) (h₂ : H2) (B : Finset α) (g : Fin 3 → 
         rw [hidx]
         exact hp
 
+/-- Thue's theorem in the catalogue definitions: ternary square-free words of
+every length exist. -/
+theorem ternaryCount_pos (n : ℕ) : 0 < ternaryCount n := by
+  unfold ternaryCount
+  refine card_pos.mpr ⟨fun i => Thue.thueWord i.val, mem_filter.mpr ⟨mem_univ _, ?_⟩⟩
+  intro start len hlen _
+  exact Thue.thueWord_squareFree start len hlen
+
 /-- **Rigidity.** If fixed three-letter lists leave exactly as many square-free
 words as one ternary alphabet does, then all the lists coincide. -/
 theorem rigidity (h₁ : H1) (h₂ : H2) (n : ℕ) (hn : 1 ≤ n) (α : Type) (L : Fin n → Finset α)
-    (hL : ∀ i, (L i).card = 3) (hpos : 0 < ternaryCount n)
+    (hL : ∀ i, (L i).card = 3)
     (heq : listCount L = ternaryCount n) : ∀ i : Fin n, L i = L ⟨0, hn⟩ := by
   obtain ⟨a, b, c, hab, hac, hbc, hB⟩ := card_eq_three.mp (hL ⟨0, hn⟩)
   let g : Fin 3 → α := ![a, b, c]
@@ -567,6 +740,7 @@ theorem rigidity (h₁ : H1) (h₂ : H2) (n : ℕ) (hn : 1 ≤ n) (α : Type) (L
   have heq' : C ([] : List α) L = F [] n := by
     simpa only [F,C,good,List.nil_append,good_ofFn_iff,ternaryCount,listCount] using heq
   obtain ⟨w, hw⟩ : ∃ w : Fin n → Fin 3, good (List.ofFn w) := by
+    have hpos := ternaryCount_pos n
     unfold ternaryCount at hpos
     obtain ⟨w, hw⟩ := card_pos.mp hpos
     exact ⟨w, (good_ofFn_iff w).mpr (mem_filter.mp hw).2⟩
@@ -605,3 +779,6 @@ theorem rigidity (h₁ : H1) (h₂ : H2) (n : ℕ) (hn : 1 ≤ n) (α : Type) (L
   exact fun i => all i.val i rfl
 
 end SquareFreeRigidity
+
+#print axioms SquareFreeRigidity.ternaryCount_pos
+#print axioms SquareFreeRigidity.rigidity

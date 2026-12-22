@@ -1,6 +1,6 @@
 # Square-free words from adaptive lists
 
-[Read the paper, version 2](paper/v2/square-free-lists-v2.pdf) · [LaTeX source](paper/v2/square-free-lists-v2.tex) · [Version 1](square-free-lists.pdf) · [Lean theorems](lean/SquareFree.lean) · [Proof notes](proof.md) · [Ternary estimates](transfer/q.md)
+[Read the paper, version 3](paper/v3/square-free-lists-v3.pdf) · [LaTeX source](paper/v3/square-free-lists-v3.tex) · [Version 2](paper/v2/square-free-lists-v2.pdf) · [Version 1](square-free-lists.pdf) · [Lean theorems](lean/SquareFree.lean) · [Proof notes](proof.md) · [Ternary estimates](transfer/q.md)
 
 A square is a nonempty block repeated immediately, as in the last four letters of `012020`. At each step you have a choice of three different letters. The list may depend on every letter chosen so far. How few square-free words of length *n* can such a rule leave?
 
@@ -55,7 +55,7 @@ cd lean
 lake env lean CheckChain.lean
 ```
 
-The file reports the axioms for `SquareFreeLists.Rooted.h1`, `.h2`, `.by_reduction` and `SquareFreeRigidity.unconditional`.
+The file reports the axioms for `SquareFreeLists.Rooted.h1`, `.h2`, `.by_reduction`, `SquareFreeRigidity.unconditional` and `.ternaryCount_pos`.
 
 ## Only constant lists attain the minimum
 
@@ -65,9 +65,9 @@ The same file proves a converse for lists that do not depend on earlier choices.
 
 At a word that can still be completed, a list attaining the minimum has to offer the letter just written, because that choice costs nothing. Words of every length end in each of the three letters, so each list contains all three letters of the first one. The formal argument follows a ternary square-free word through the tree and uses the two comparisons above at every step.
 
-The theorem is `SquareFreeRigidity.unconditional`. It assumes that a ternary square-free word of length *n* exists. That is Thue's theorem, which this development does not formalize. `SquareFreeRigidity.rigidity` states the same result with the two comparisons as hypotheses. Lists that may depend on earlier choices can tie with the fixed alphabet in other ways, for example below a word that has no completion.
+The theorem is `SquareFreeRigidity.unconditional`. It has no unproved hypothesis: the existence of ternary square-free words of every length, which is Thue's theorem, is proved in the same file from the Thue–Morse sequence, as `SquareFreeRigidity.ternaryCount_pos`. `SquareFreeRigidity.rigidity` states the same result with the two comparisons as hypotheses. Lists that may depend on earlier choices can tie with the fixed alphabet in other ways, for example below a word that has no completion.
 
-The `CheckChain.lean` check of `SquareFreeRigidity.unconditional` has so far run with `lake env lean` inside an existing local build whose sources are byte-identical to commit `0aeef94`, with the same manifest and toolchain, not after a clean rebuild. The standalone [rigidity/Rigidity.lean](rigidity/Rigidity.lean), which imports only Mathlib and states the theorem with `H1` and `H2` as hypotheses, was also checked against Left to Solve's pinned Lean and Mathlib.
+The `CheckChain.lean` check of `SquareFreeRigidity.unconditional` has so far run with `lake env lean` inside an existing local build whose sources are byte-identical to commit `0aeef94`, apart from one unused extra file, with the same manifest and toolchain, not after a clean rebuild. The standalone [rigidity/Rigidity.lean](rigidity/Rigidity.lean), which imports only Mathlib and states the theorem with `H1` and `H2` as hypotheses, was also checked against Left to Solve's pinned Lean and Mathlib.
 
 ## Lists of four to six letters (computed, not proved)
 
