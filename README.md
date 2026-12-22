@@ -2,7 +2,7 @@
 
 [Read the paper, version 3](paper/v3/square-free-lists-v3.pdf) · [LaTeX source](paper/v3/square-free-lists-v3.tex) · [Version 2](paper/v2/square-free-lists-v2.pdf) · [Version 1](square-free-lists.pdf) · [Lean theorems](lean/SquareFree.lean) · [Details](DETAILS.md)
 
-[Hexagon 2612.05606](https://hexagonmath.org/2612.05606) · [Diderot](https://projectdiderot.com/papers/ab77e272-def8-4c0d-8249-aa1a1204d6ad). The PDF in this repository has a newer layout. Its content is the same as that of the version on Hexagon and Diderot.
+[Hexagon 2612.05606](https://hexagonmath.org/2612.05606) · [Diderot](https://projectdiderot.com/papers/ab77e272-def8-4c0d-8249-aa1a1204d6ad) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&version=1). The PDF in this repository has a newer layout. Its content is the same as that of the version on Hexagon and Diderot.
 
 A square is a nonempty block repeated immediately, as in the last four letters of `012020`. A word without squares is *square-free*. Suppose that at each step someone offers three different letters, possibly depending on everything written so far, and the next letter must be one of them.
 
