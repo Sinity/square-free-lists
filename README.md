@@ -81,4 +81,4 @@ Lean verified all six theorems, including the finite inequalities. The computati
 
 Sinity directed the research and maintains this project. OpenAI Codex (GPT-6.3 Astra) and Claude Fable 5.2 agents developed and reviewed the argument. Codex agents wrote the formalization, implemented the checkers and prepared the text. Claude agents proved the uniqueness theorem for fixed lists, Thue's theorem and the theorems on cycles in Lean, and ported the proof to Lean 4.37.1.
 
-The repository uses the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution of the formal problem. Cited works and dependencies retain their own licences.
+The whole repository, including the paper, is licensed under [Apache-2.0](LICENSE). The paper is also available under CC BY 4.0. See [NOTICE](NOTICE) for this and for attribution of the formal problem. Cited works and dependencies retain their own licences.

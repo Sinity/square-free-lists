@@ -9,3 +9,11 @@ Copyright 2026 Guillaume Baud and the Left to Solve contributors.
 https://github.com/lefttosolve2/open-math-agents/blob/a1b7838a4c0d924b38d9067664d5449f1b6970ab/statements/square-free-words-from-three-letter-lists.lean
 The original imports and supporting material were expanded for the proof.
 Check.lean uses a separate namespace and replaces the placeholder with the proof.
+
+The whole repository, including the paper, is licensed under the Apache License, Version 2.0.
+See LICENSE.
+
+The author also makes the paper (square-free-lists.tex and .pdf, and its versions in paper/)
+available under the Creative Commons Attribution 4.0 International licence (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/. This is an additional permission;
+the Apache License applies to these files as well.
