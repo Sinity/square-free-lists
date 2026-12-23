@@ -46,7 +46,9 @@ Give the vertices of a cycle lists of at least four colours. Choose a colour *a*
 
 In Lean the vertices are the elements of `ZMod n` in cyclic order. For *n* ≥ 3 this is the usual notion on the cycle graph; the theorems also cover *n* = 1 and 2. Deleting one colour is the step by which [Dujmović, Joret, Kozik and Wood](https://arxiv.org/abs/1112.5524) proved that lists of five colours suffice. The paper's remark on other graphs, such as a cycle with one chord, is a written argument and is not in Lean.
 
-## Lists of four to six letters (computed, not proved)
+## Lists of four to six letters: computations
+
+The theorem for all lists of at least four letters is now proved in [Square-free words from large lists](https://github.com/Sinity/square-free-large-lists). The computations here came first.
 
 [experiments/qgame.cpp](experiments/qgame.cpp) solves the adaptive game exactly on every square-free word up to renaming, for list sizes 3 to 6 and length up to 13. In that range a fixed alphabet of *q* letters is always optimal, and a letter never used before never leaves fewer words than an old one. Section 13 of the paper describes the ties. [experiments/tree-obstruction.py](experiments/tree-obstruction.py) shows a fixed list sequence of length 18 for which the ternary word tree does not embed in the tree of compatible words. [experiments/unique.py](experiments/unique.py) is a brute-force check of the rigidity theorem for short words. None of this is in Lean.
 

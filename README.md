@@ -10,11 +10,13 @@ A square is a nonempty block repeated immediately, as in the last four letters o
 
 Words of length two. Dashed branches end in a square. Left: always the letters 0, 1, 2. Right: after 2 the letters 0, 1, 3 are offered, which leaves one word more.
 
+For lists of four or more letters see [Square-free words from large lists](https://github.com/Sinity/square-free-large-lists), for cubes and higher powers [Power-free words from lists](https://github.com/Sinity/power-free-lists).
+
 **A consequence for graphs: every cycle can be coloured without repetitions from any lists of four colours.** Without repetitions means that on no arc of 2*k* ≤ *n* vertices do the two halves have the same colours in the same order. On a cycle with *n* vertices at least 4·*T*(*n* − 1) colourings from the lists have this property, where *T*(*m*) is the number of square-free words of length *m* on three letters. The count is new here and also holds when the lists are revealed one vertex at a time. That one such colouring exists also follows at once from Theorem 1.1 of [Rosenfeld (2026)](https://arxiv.org/abs/2611.26768). All of this is proved in Lean.
 
 This is a computer-assisted proof of the counting comparison suggested in [Rosenfeld (2021), p. 10](https://arxiv.org/pdf/2104.09965v2#page=10) and [Rosenfeld (2026), §8](https://arxiv.org/pdf/2611.26768#page=13). Its fixed-list specialization is the [Left to Solve problem](https://lefttosolve.com/p/square-free-words-from-three-letter-lists).
 
-Published at [Hexagon 2612.05606](https://hexagonmath.org/2612.05606) · [Diderot](https://projectdiderot.com/papers/6507874a-f7fc-48d3-b18f-615a7b9fea71) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&version=1). Hexagon and Diderot have version 4 of the paper. The Palomar entry covers the first two theorems in the table.
+Published at [Hexagon 2612.05606](https://hexagonmath.org/2612.05606) · [Diderot](https://projectdiderot.com/papers/6507874a-f7fc-48d3-b18f-615a7b9fea71) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&version=2). Hexagon and Diderot have version 4 of the paper. The Palomar entry covers all six theorems in the table.
 
 ## Checking it
 
@@ -51,7 +53,9 @@ The toolchain is Lean 4.37.1. (Up to version 3 of the paper it was 4.33.1; see t
 
 The proof uses 291 modules, about 425 MiB, mostly integer witnesses whose properties the Lean kernel verifies. It does not rely on the C++ or Python checkers, native evaluation, or an imported theorem about this problem.
 
-For version 4 every module of the project was compiled from nothing in a fresh clone, with only Mathlib precompiled. This took a little more than three hours on one desktop machine, with at most 5.5 GB of memory, and the final check printed the lines above. Comparator checks the theorems against [Challenge.lean](lean/Challenge.lean) with several kernels; for version 4 it has not finished yet, and its result will be given here.
+For version 4 every module of the project was compiled from nothing in a fresh clone, with only Mathlib precompiled. This took a little more than three hours on one desktop machine, with at most 5.5 GB of memory, and the final check printed the lines above.
+
+Three further checks accepted all six theorems, with no axioms but the three above. Comparator compared the statements with [Challenge.lean](lean/Challenge.lean) and checked the proofs with Lean's own kernel. The independent checkers NanoDa and con-ron checked the exported proofs. All of this ran on our own machine.
 
 The standalone [rigidity/Rigidity.lean](rigidity/Rigidity.lean), which imports only Mathlib and states the theorem with the two comparisons described in [DETAILS.md](DETAILS.md#the-first-new-letter) as hypotheses, was checked separately against Left to Solve's pinned Lean and Mathlib.
 
@@ -64,7 +68,12 @@ python3 verify.py               # ends with: PASS adaptive all horizons
 python3 independent/verify.py   # ends with: Adaptive verification passed
 ```
 
-[DETAILS.md](DETAILS.md) says what each program checks, where to start reading the Lean proof, how the first new letter gives a second derivation, and what exact computations suggest for lists of four to six letters. The [proof notes](proof.md) and the [ternary estimates](transfer/q.md) give the mathematics.
+[DETAILS.md](DETAILS.md) says what each program checks, where to start reading the Lean proof, how the first new letter gives a second derivation, and what exact computations show for lists of four to six letters. The [proof notes](proof.md) and the [ternary estimates](transfer/q.md) give the mathematics.
+
+## Related projects
+
+- [Square-free words from large lists](https://github.com/Sinity/square-free-large-lists): lists of four or more letters.
+- [Power-free words from lists](https://github.com/Sinity/power-free-lists): cubes, overlaps and all exponents above 2, for lists of three or more letters.
 
 ## Sources and contributions
 
