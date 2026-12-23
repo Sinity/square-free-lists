@@ -1,6 +1,6 @@
 # Square-free words from adaptive lists
 
-[Read the paper, version 5](paper/v5/square-free-lists-v5.pdf) · [LaTeX source](paper/v5/square-free-lists-v5.tex) · [Version 4](paper/v4/square-free-lists-v4.pdf) · [Version 3](paper/v3/square-free-lists-v3.pdf) · [Version 2](paper/v2/square-free-lists-v2.pdf) · [Version 1](square-free-lists.pdf) · [Lean theorems](lean/SquareFree.lean) · [Details](DETAILS.md)
+[Read the paper, version 6](paper/v6/square-free-lists-v6.pdf) · [LaTeX source](paper/v6/square-free-lists-v6.tex) · [Version 5](paper/v5/square-free-lists-v5.pdf) · [Version 4](paper/v4/square-free-lists-v4.pdf) · [Version 3](paper/v3/square-free-lists-v3.pdf) · [Version 2](paper/v2/square-free-lists-v2.pdf) · [Version 1](square-free-lists.pdf) · [Lean theorems](lean/SquareFree.lean) · [Details](DETAILS.md)
 
 A square is a nonempty block repeated immediately, as in the last four letters of `012020`. A word without squares is *square-free*. Suppose that at each step someone offers three different letters, possibly depending on everything written so far, and the next letter must be one of them.
 
@@ -16,7 +16,7 @@ For lists of four or more letters see [Square-free words from large lists](https
 
 This is a computer-assisted proof of the counting comparison suggested in [Rosenfeld (2021), p. 10](https://arxiv.org/pdf/2104.09965v2#page=10) and [Rosenfeld (2026), §8](https://arxiv.org/pdf/2611.26768#page=13). Its fixed-list specialization is the [Left to Solve problem](https://lefttosolve.com/p/square-free-words-from-three-letter-lists).
 
-Published at [Hexagon 2612.05606](https://hexagonmath.org/2612.05606) · [Diderot](https://projectdiderot.com/papers/946e9ea9-e3b7-4d6f-8490-79a5742e5b86) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&version=2). Diderot has version 5 of the paper, Hexagon version 4 until version 5 appears there. The Palomar entry covers all six theorems in the table.
+Published at [Hexagon 2612.05606](https://hexagonmath.org/2612.05606) · [Diderot](https://projectdiderot.com/papers/c829a4b7-a285-4ce1-ae7c-1adbc6801381) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&version=2). The Palomar entry covers all six theorems in the table.
 
 ## Checking it
 
@@ -80,5 +80,7 @@ python3 independent/verify.py   # ends with: Adaptive verification passed
 Lean verified all six theorems, including the finite inequalities. The computations above are independent implementations of the same mathematical argument. No human mathematical review or external certification is claimed.
 
 Sinity directed the research and maintains this project. OpenAI Codex (GPT-6.3 Astra) and Claude Fable 5.2 agents developed and reviewed the argument. Codex agents wrote the formalization, implemented the checkers and prepared the text. Claude agents proved the uniqueness theorem for fixed lists, Thue's theorem and the theorems on cycles in Lean, and ported the proof to Lean 4.37.1.
+
+The comparison at the first new letter and the matching induction, used in the second derivation in [CheckChain.lean](lean/CheckChain.lean) and in the proof that only constant lists attain the minimum, were proposed by BeiningWu on the [Left to Solve desk](https://lefttosolve.com/api/desk/board?problem=square-free-words-from-three-letter-lists&since=0) (note 2902493, 19 December 2026).
 
 The whole repository, including the paper, is licensed under [Apache-2.0](LICENSE). The paper is also available under CC BY 4.0. See [NOTICE](NOTICE) for this and for attribution of the formal problem. Cited works and dependencies retain their own licences.
