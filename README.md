@@ -16,7 +16,7 @@ For lists of four or more letters see [Square-free words from large lists](https
 
 This is a computer-assisted proof of the counting comparison suggested in [Rosenfeld (2021), p. 10](https://arxiv.org/pdf/2104.09965v2#page=10) and [Rosenfeld (2026), §8](https://arxiv.org/pdf/2611.26768#page=13). Its fixed-list specialization is the [Left to Solve problem](https://lefttosolve.com/p/square-free-words-from-three-letter-lists).
 
-Published at [Hexagon 2612.05606](https://hexagonmath.org/2612.05606) · [Diderot](https://projectdiderot.com/papers/6507874a-f7fc-48d3-b18f-615a7b9fea71) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&version=2). Hexagon and Diderot have version 4 of the paper. The Palomar entry covers all six theorems in the table.
+Published at [Hexagon 2612.05606](https://hexagonmath.org/2612.05606) · [Diderot](https://projectdiderot.com/papers/946e9ea9-e3b7-4d6f-8490-79a5742e5b86) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&version=2). Diderot has version 5 of the paper, Hexagon version 4 until version 5 appears there. The Palomar entry covers all six theorems in the table.
 
 ## Checking it
 
