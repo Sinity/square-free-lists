@@ -1,6 +1,6 @@
 # Square-free words from adaptive lists
 
-[Read the paper, version 4](paper/v4/square-free-lists-v4.pdf) · [LaTeX source](paper/v4/square-free-lists-v4.tex) · [Version 3](paper/v3/square-free-lists-v3.pdf) · [Version 2](paper/v2/square-free-lists-v2.pdf) · [Version 1](square-free-lists.pdf) · [Lean theorems](lean/SquareFree.lean) · [Details](DETAILS.md)
+[Read the paper, version 5](paper/v5/square-free-lists-v5.pdf) · [LaTeX source](paper/v5/square-free-lists-v5.tex) · [Version 4](paper/v4/square-free-lists-v4.pdf) · [Version 3](paper/v3/square-free-lists-v3.pdf) · [Version 2](paper/v2/square-free-lists-v2.pdf) · [Version 1](square-free-lists.pdf) · [Lean theorems](lean/SquareFree.lean) · [Details](DETAILS.md)
 
 A square is a nonempty block repeated immediately, as in the last four letters of `012020`. A word without squares is *square-free*. Suppose that at each step someone offers three different letters, possibly depending on everything written so far, and the next letter must be one of them.
 
