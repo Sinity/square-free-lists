@@ -4,7 +4,7 @@ This page supplements the [README](README.md): the structure of the Lean proof, 
 
 ## The Lean proof
 
-The 287 proof modules occupy about 500 MiB, largely integer witnesses. The proof verifies their properties in the Lean kernel. It does not rely on the C++ or Python checkers, native evaluation, or an imported theorem about this problem.
+The 291 proof modules occupy about 425 MiB, largely integer witnesses. The charge table is stored as 686 distinct rows and their positions. The proof verifies their properties in the Lean kernel. It does not rely on the C++ or Python checkers, native evaluation, or an imported theorem about this problem.
 
 | Where to start | What to look for |
 |---|---|
@@ -12,6 +12,8 @@ The 287 proof modules occupy about 500 MiB, largely integer witnesses. The proof
 | [Final](lean/SquareFree/Final.lean) | The actual certificate and the proof that it meets the comparison theorem's hypotheses |
 | [ActualNumeric](lean/SquareFree/ActualNumeric.lean) and [ActualPairs](lean/SquareFree/ActualPairs.lean) | How the finite inequalities imply the required bounds |
 | [QueryBatchAll](lean/SquareFree/QueryBatchAll.lean) | Assembly of 66 batches of exact checks |
+| [CheckChain](lean/CheckChain.lean) | The second derivation, Thue's theorem and the converse for fixed lists |
+| [Cycles](lean/Cycles.lean) | Nonrepetitive colourings of cycles |
 
 The Lean proof and the computational proof below use different finite representations. For instance Lean covers 2,076,168 rows, including auxiliary histories. The computational checkers can test the numerical argument separately without building Lean.
 
@@ -24,14 +26,7 @@ The Lean proof and the computational proof below use different finite representa
 
 The file proves both comparisons and combines them. It uses the verified tables directly and does not import the main theorem. The second comparison is a stronger statement about individual prefixes. The fresh-letter criterion and matching argument were proposed by @BeiningWu on the [Left to Solve problem desk](https://lefttosolve.com/p/square-free-words-from-three-letter-lists) on 19 December 2026.
 
-After the build above, check it with
-
-```sh
-cd lean
-lake env lean CheckChain.lean
-```
-
-The file reports the axioms for `SquareFreeLists.Rooted.h1`, `.h2`, `.by_reduction`, `SquareFreeRigidity.unconditional` and `.ternaryCount_pos`.
+The two comparisons are `SquareFreeLists.Rooted.h1` and `.h2`, and `.by_reduction` combines them.
 
 ## Only constant lists attain the minimum
 
@@ -43,7 +38,13 @@ At a word that can still be completed, a list attaining the minimum has to offer
 
 The theorem is `SquareFreeRigidity.unconditional`. It has no unproved hypothesis: the existence of ternary square-free words of every length, which is Thue's theorem, is proved in the same file from the Thue–Morse sequence, as `SquareFreeRigidity.ternaryCount_pos`. `SquareFreeRigidity.rigidity` states the same result with the two comparisons as hypotheses. Lists that may depend on earlier choices can tie with the fixed alphabet in other ways, for example below a word that has no completion.
 
-The `CheckChain.lean` check of `SquareFreeRigidity.unconditional` has so far run with `lake env lean` inside an existing local build whose sources are byte-identical to commit `0aeef94`, apart from one unused extra file, with the same manifest and toolchain, not after a clean rebuild. The standalone [rigidity/Rigidity.lean](rigidity/Rigidity.lean), which imports only Mathlib and states the theorem with `H1` and `H2` as hypotheses, was also checked against Left to Solve's pinned Lean and Mathlib.
+The standalone [rigidity/Rigidity.lean](rigidity/Rigidity.lean), which imports only Mathlib and states the theorem with `H1` and `H2` as hypotheses, was checked separately against Left to Solve's pinned Lean and Mathlib.
+
+## Colouring cycles
+
+Give the vertices of a cycle lists of at least four colours. Choose a colour *a* for one vertex and delete *a* from the other lists. They keep at least three colours, so the theorem on adaptive lists of three letters colours the remaining path of *n* − 1 vertices without squares in at least *T*(*n* − 1) ways. An arc through the first vertex contains *a* only once, so it is no square. The four choices of *a* give different colourings.
+
+In Lean the vertices are the elements of `ZMod n` in cyclic order. For *n* ≥ 3 this is the usual notion on the cycle graph; the theorems also cover *n* = 1 and 2. Deleting one colour is the step by which [Dujmović, Joret, Kozik and Wood](https://arxiv.org/abs/1112.5524) proved that lists of five colours suffice. The paper's remark on other graphs, such as a cycle with one chord, is a written argument and is not in Lean.
 
 ## Lists of four to six letters (computed, not proved)
 

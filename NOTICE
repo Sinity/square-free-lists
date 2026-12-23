@@ -2,7 +2,8 @@ Square-free words from adaptive lists
 Copyright 2026 Michał Basiura
 
 The catalogue definitions and problem statement reproduced in
-lean/SquareFree/Core.lean, lean/SquareFree.lean and lean/Check.lean
+lean/Challenge.lean, lean/SquareFree/CoreBase.lean, lean/SquareFree/Adaptive.lean,
+lean/SquareFree.lean and lean/Check.lean
 are adapted from the Left to Solve project.
 Copyright 2026 Guillaume Baud and the Left to Solve contributors.
 https://github.com/lefttosolve2/open-math-agents/blob/a1b7838a4c0d924b38d9067664d5449f1b6970ab/statements/square-free-words-from-three-letter-lists.lean
